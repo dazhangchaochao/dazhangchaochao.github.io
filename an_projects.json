@@ -1,0 +1,67 @@
+[
+ {
+  "title": "Winter Is Coming",
+  "src": "assets/an/anthumb_01.jpg",
+  "imgs": [
+   "assets/an/an00_00.jpg",
+   "assets/an/an00_01.jpg"
+  ],
+  "desc": "The long cold closes in. No ground left behind them, no way back — only raised banners, level blades, and the dead rising to join the stand.",
+  "artUrl": "https://www.artstation.com/artwork/o0WQ5m"
+ },
+ {
+  "title": "Anomaly Investigator Series — rest",
+  "src": "assets/an/anthumb_02.jpg",
+  "imgs": [
+   "assets/an/an01_00.jpg",
+   "assets/an/an01_01.jpg",
+   "assets/an/an01_02.jpg"
+  ],
+  "desc": "Anomaly Investigator\nHuman-created art, no AI",
+  "artUrl": "https://www.artstation.com/artwork/kwG96A",
+  "bili": {
+   "bvid": "BV1mSCWzuEVz",
+   "title": "【绘画过程】—异闻调查员系列—休息—绘画思路分享"
+  }
+ },
+ {
+  "title": "Anomaly Investigator Series — Records",
+  "src": "assets/an/anthumb_03.jpg",
+  "imgs": [
+   "assets/an/an02_00.jpg",
+   "assets/an/an02_01.jpg"
+  ],
+  "desc": "Anomaly Investigator\nHuman-created art, no AI",
+  "artUrl": "https://www.artstation.com/artwork/G1mdVN",
+  "bili": {
+   "bvid": "BV12ekrzJE3y",
+   "title": "【绘画过程】—异闻调查员系列—记录"
+  }
+ },
+ {
+  "title": "Alley Aberration",
+  "src": "assets/an/anthumb_04.jpg",
+  "imgs": [
+   "assets/an/an03_00.jpg"
+  ],
+  "desc": "Anomaly Investigator\nHuman-created art, no AI",
+  "artUrl": "https://www.artstation.com/artwork/vzE2Nx",
+  "bili": {
+   "bvid": "BV1AB1xzGEiV",
+   "title": "【绘画过程】—异闻调查员系列—暗巷畸变"
+  }
+ },
+ {
+  "title": "Anomaly Investigator",
+  "src": "assets/an/anthumb_05.jpg",
+  "imgs": [
+   "assets/an/an04_00.jpg"
+  ],
+  "desc": "Human-created art, no AI",
+  "artUrl": "https://www.artstation.com/artwork/XaPk60",
+  "bili": {
+   "bvid": "BV1G5sq6REyE",
+   "title": "【绘画过程】—异闻调查员系列"
+  }
+ }
+]

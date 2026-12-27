@@ -1,0 +1,188 @@
+{
+  "cover": "assets/ggac/banner.jpg",
+  "avatar": "assets/ggac/avatar.jpg",
+  "groups": [
+    {
+      "name": "桌游插图",
+      "count": 20,
+      "items": [
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w0.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w1.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w2.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w3.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w4.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w5.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w6.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w7.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w8.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w9.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w10.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w11.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w12.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w13.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w14.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w15.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w16.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w17.jpg"
+        },
+        {
+          "title": "国内桌游卡牌",
+          "src": "assets/ggac/w18.jpg"
+        },
+        {
+          "title": "早些画的插图-奇幻卡牌插图~~",
+          "src": "assets/ggac/w19.jpg"
+        }
+      ]
+    },
+    {
+      "name": "3D辅助类插图",
+      "count": 5,
+      "items": [
+        {
+          "title": "奥扎奇巨型生物",
+          "src": "assets/ggac/w20.jpg"
+        },
+        {
+          "title": "3DSketches—调查",
+          "src": "assets/ggac/w21.jpg"
+        },
+        {
+          "title": "3DSketches—使徒",
+          "src": "assets/ggac/w22.jpg"
+        },
+        {
+          "title": "3DSketches—仪式",
+          "src": "assets/ggac/w23.jpg"
+        },
+        {
+          "title": "3DSketches—雷达站",
+          "src": "assets/ggac/w24.jpg"
+        }
+      ]
+    },
+    {
+      "name": "横板",
+      "count": 4,
+      "items": [
+        {
+          "title": "决斗",
+          "src": "assets/ggac/w25.jpg"
+        },
+        {
+          "title": "诡秘之主——视觉化设定",
+          "src": "assets/ggac/w26.jpg"
+        },
+        {
+          "title": "幻想世界魔术师与怪物战斗",
+          "src": "assets/ggac/w27.jpg"
+        },
+        {
+          "title": "钢铁秩序与暗影突袭者：末日生存的路径对抗",
+          "src": "assets/ggac/w28.jpg"
+        }
+      ]
+    },
+    {
+      "name": "同人",
+      "count": 4,
+      "items": [
+        {
+          "title": "莉莲娜・维斯—卡牌同人",
+          "src": "assets/ggac/w29.jpg"
+        },
+        {
+          "title": "莉莲娜・维斯—卡牌同人",
+          "src": "assets/ggac/w30.jpg"
+        },
+        {
+          "title": "钱德拉・纳拉尔｜万智牌火女同人卡牌插画",
+          "src": "assets/ggac/w31.jpg"
+        },
+        {
+          "title": "钱德拉・纳拉尔｜万智牌火女同人卡牌插画",
+          "src": "assets/ggac/w32.jpg"
+        }
+      ]
+    },
+    {
+      "name": "二次元",
+      "count": 5,
+      "items": [
+        {
+          "title": "异闻调查员系列—记录",
+          "src": "assets/ggac/w33.jpg"
+        },
+        {
+          "title": "异闻调查员系列——暗巷畸变",
+          "src": "assets/ggac/w34.jpg"
+        },
+        {
+          "title": "异闻调查员",
+          "src": "assets/ggac/w35.jpg"
+        },
+        {
+          "title": "湖边少女",
+          "src": "assets/ggac/w36.jpg"
+        },
+        {
+          "title": "万圣节0",
+          "src": "assets/ggac/w37.jpg"
+        }
+      ]
+    }
+  ]
+}

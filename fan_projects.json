@@ -1,0 +1,144 @@
+[
+ {
+  "title": "Environment explorations",
+  "src": "assets/fan/fanthumb_01.jpg",
+  "imgs": [
+   "assets/fan/f00_00.jpg",
+   "assets/fan/f00_01.jpg",
+   "assets/fan/f00_02.jpg",
+   "assets/fan/f00_03.jpg",
+   "assets/fan/f00_04.jpg",
+   "assets/fan/f00_05.jpg"
+  ],
+  "desc": "Exploring fantastical design inspired by TongKonan architecture.",
+  "artUrl": "https://www.artstation.com/artwork/wrmaZX"
+ },
+ {
+  "title": "Fantasy Horror Weapon Workshop",
+  "src": "assets/fan/fanthumb_02.jpg",
+  "imgs": [
+   "assets/fan/f01_00.jpg",
+   "assets/fan/f01_01.jpg",
+   "assets/fan/f01_02.jpg",
+   "assets/fan/f01_03.jpg"
+  ],
+  "desc": "This is a fantastical workshop of terror weapons, featuring crafting chambers, chambers for sale, a realm of eerie fantasies, skeletons, and a world of enchantment.",
+  "artUrl": "https://www.artstation.com/artwork/L4mbbA"
+ },
+ {
+  "title": "church",
+  "src": "assets/fan/fanthumb_03.jpg",
+  "imgs": [
+   "assets/fan/f02_00.jpg",
+   "assets/fan/f02_01.jpg",
+   "assets/fan/f02_02.jpg"
+  ],
+  "desc": "Concept Art Designed for the Church of the God of War, Based on the Lore of Lord of the Mysteries.\nFinally, import the models into UE5 to view them",
+  "artUrl": "https://www.artstation.com/artwork/nJPEXK"
+ },
+ {
+  "title": "OLD LONDON",
+  "src": "assets/fan/fanthumb_04.jpg",
+  "imgs": [
+   "assets/fan/f03_00.jpg",
+   "assets/fan/f03_00.jpg",
+   "assets/fan/f03_02.jpg"
+  ],
+  "desc": "This is a personal piece I’ve had in mind and wanted to create for ages, and I finally managed to finish it this week. Hope you like it.\nThe models are from KitBash3D, with some from Sketchfab—all CC0 models. These color keyframes were drawn based on these models.\nAvailable for game environment, urban architecture & dark fantasy scene concept commissions.\nCheck my portfolio for original contaminated knight series & more dark fantasy environment arts.",
+  "artUrl": "https://www.artstation.com/artwork/x3bnLr"
+ },
+ {
+  "title": "Abyssal Duel | Dark Fantasy Battle Scene & Character Design",
+  "src": "assets/fan/fanthumb_05.jpg",
+  "imgs": [
+   "assets/fan/f04_00.jpg",
+   "assets/fan/f04_00.jpg",
+   "assets/fan/f04_02.jpg",
+   "assets/fan/f04_03.jpg",
+   "assets/fan/f04_04.jpg",
+   "assets/fan/f04_05.jpg"
+  ],
+  "desc": "Original dark fantasy concept art depicting two warriors facing off against a multi-armed abyssal creature in an ancient ruined temple.\nFull production process:\n1. 4 thumbnail composition sketches to explore dynamic poses\n2. 3D blockout in 3DCoat for accurate perspective and lighting\n3. Value study and grayscale rendering\n4. Character design for both warriors and the creature\n5. Final color grading and detail work in Photoshop\nSoftware: Photoshop, 3DCoat\nAvailable for game concept art, creature design and TCG illustration commissions. DM for rates and availability.",
+  "artUrl": "https://www.artstation.com/artwork/RKrewm"
+ },
+ {
+  "title": "tribe",
+  "src": "assets/fan/fanthumb_06.jpg",
+  "imgs": [
+   "assets/fan/f05_00.jpg",
+   "assets/fan/f05_01.jpg",
+   "assets/fan/f05_02.jpg"
+  ],
+  "desc": "In the realm of fantasy, a fantastical tribe of mystical beings resides in elevated wooden structures.\nThe character is based on a photo.",
+  "artUrl": "https://www.artstation.com/artwork/YGOnld"
+ },
+ {
+  "title": "Fantasy world magician fighting monsters",
+  "src": "assets/fan/fanthumb_07.jpg",
+  "imgs": [
+   "assets/fan/f06_00.jpg",
+   "assets/fan/f06_00.jpg",
+   "assets/fan/f06_02.jpg",
+   "assets/fan/f06_03.jpg",
+   "assets/fan/f06_04.jpg"
+  ],
+  "desc": "Fantasy world magician fighting monsters\nBald Wizard Series, fighting against stone monsters!",
+  "artUrl": "https://www.artstation.com/artwork/nJdXne"
+ },
+ {
+  "title": "《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City",
+  "src": "assets/fan/fanthumb_08.jpg",
+  "imgs": [
+   "assets/fan/f07_00.jpg",
+   "assets/fan/f07_01.jpg",
+   "assets/fan/f07_02.jpg",
+   "assets/fan/f07_03.jpg",
+   "assets/fan/f07_04.jpg",
+   "assets/fan/f07_05.jpg"
+  ],
+  "desc": "Quickly designed a concept art for the concept scene of Silver City in the Land Abandoned by the Gods from the novel Lord of the Mysteries, rapidly creating the voxel modeling in 3DCoat and finalizing the rendering in Photoshop.\nQuickly Building a Scene Showcase in UE5",
+  "artUrl": "https://www.artstation.com/artwork/0lVN1G"
+ },
+ {
+  "title": "The Purifier - Character Concept & 3D Workflow",
+  "src": "assets/fan/fanthumb_09.jpg",
+  "imgs": [
+   "assets/fan/f08_00.jpg",
+   "assets/fan/f08_01.jpg",
+   "assets/fan/f08_02.jpg",
+   "assets/fan/f08_03.jpg",
+   "assets/fan/f08_04.jpg",
+   "assets/fan/f08_05.jpg",
+   "assets/fan/f08_06.jpg"
+  ],
+  "desc": "Plague Doctor / The Purifier — Tactical Survival Concept\nConcept:\nDeep within the hazardous ruins of the Dark Zone, shrouded in toxic mist and relentless conflict, whispers spread of the enigmatic \"Plague Doctor\". Never revealing a face, the figure emerges from dense fog accompanied only by the sharp, pungent scent of volatile reagents.\nNeither a savior of lives nor a mindless marauder, this figure walks the razor's edge between life and death as an uncompromising \"Purifier\". Equipped with a heavy, custom-built pressurized aerosol dispersal and filtration rig, they command the battlefield through engineered chemical clouds, reclaiming scavenged resources and executing their own brand of ruthless judgment across the wasteland.\nDesign Pipeline:\nSilhouette Exploration & Iteration ➔ 3D Base Sculpting ➔ 2D Material Detailing & Atmosphere Overpaint",
+  "artUrl": "https://www.artstation.com/artwork/Y8G3r3"
+ },
+ {
+  "title": "The Birth of the Witch — Character Concept Design",
+  "src": "assets/fan/fanthumb_10.jpg",
+  "imgs": [
+   "assets/fan/f09_00.jpg",
+   "assets/fan/f09_01.jpg",
+   "assets/fan/f09_02.jpg"
+  ],
+  "desc": "\"Drowned in the icy deep, her remaining nobility turned into a cage, and the ocean’s curse became her new source of power.\"\nThis piece tells the story of a noblewoman who was betrayed and cast into forbidden waters. Instead of claiming her life, the ancient aquatic curse forcefully consumed her body and fine attire, transforming her into a cold, mysterious deep-water witch.",
+  "artUrl": "https://www.artstation.com/artwork/rzRgyJ"
+ },
+ {
+  "title": "Work design illustration",
+  "src": "assets/fan/fanthumb_12.jpg",
+  "imgs": [
+   "assets/fan/f11_00.jpg",
+   "assets/fan/f10_00.jpg",
+   "assets/fan/f11_02.jpg",
+   "assets/fan/f11_03.jpg",
+   "assets/fan/f11_04.jpg",
+   "assets/fan/f11_05.jpg",
+   "assets/fan/f11_06.jpg",
+   "assets/fan/f11_07.jpg"
+  ],
+  "desc": "These drawings were done a long time ago—back then, AI didn’t exist yet.",
+  "artUrl": "https://www.artstation.com/artwork/zDJ48m"
+ }
+]

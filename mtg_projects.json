@@ -1,0 +1,47 @@
+[
+ {
+  "title": "MTG Fan Art: Eldrazi Horror",
+  "src": "assets/mtg/mtgthumb_01.jpg",
+  "imgs": [
+   "assets/mtg/m00_00_fb039a.jpg",
+   "assets/mtg/m00_01_813d8d.jpg",
+   "assets/mtg/m00_02_38d26b.jpg",
+   "assets/mtg/m00_03_e442bb.jpg"
+  ],
+  "desc": "This is my fan art concept for a Magic: The Gathering \"Eldrazi Horror\" creature design.\nWhen crafting this entity from the Blind Eternities, my goal was to evoke a sense of Lovecraftian cosmic horror and absolute dread. I contrasted its signature chalk-white, eyeless bone mask with the glossy, undulating purple tentacles. To anchor this otherworldly beast in reality, I conducted deep visual research into the textures of pahoehoe lava flows and eroded coastal rock formations.\nRegarding the production pipeline, the chaotic, multi-limbed anatomy was sculpted in 3D Coat, while the volcanic ash-field environment and initial lighting setup were built in Blender.The final stage was completed by painting in Photoshop.\nThe project showcases the final painting, multi-angle sculpts, raw renders, and my geological reference mood board. Hope you enjoy it!",
+  "artUrl": "https://www.artstation.com/artwork/9Bwyvy"
+ },
+ {
+  "title": "MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)",
+  "src": "assets/mtg/mtgthumb_02.jpg",
+  "imgs": [
+   "assets/mtg/m01_00_bd8da4.jpg",
+   "assets/mtg/m01_01_36e3a1.jpg",
+   "assets/mtg/m01_02_a36fe3.jpg"
+  ],
+  "desc": "This is my fan art concept for a Magic: The Gathering \"Basic Land - Island\".\nWhen designing this landscape, I wanted to move away from the traditional \"sunny beach and palm trees\" trope, opting instead for a high-fantasy, alien-world vibe. I crafted these massive, entwined, bone-like stone pillars left behind by an ancient, forgotten civilization, framed against a colossal semi-circular arch bridging the sky. My goal was to evoke a sense of majestic grandeur and quiet awe.\nIn terms of execution, I blended digital painting with traditional gouache and oil-style textures. I also added tiny waterbirds at the base to serve as a real-world scale reference, dramatically enhancing the towering magnitude of the environment.\nHope you guys like it!",
+  "artUrl": "https://www.artstation.com/artwork/3ERAkv"
+ },
+ {
+  "title": "Chandra Nalaar",
+  "src": "assets/mtg/mtgthumb_03.jpg",
+  "imgs": [
+   "assets/mtg/m02_00_0f3152.jpg",
+   "assets/mtg/m02_01_409652.jpg",
+   "assets/mtg/m02_02_002187.jpg"
+  ],
+  "desc": "Fan art of Chandra Nalaar from Magic: The Gathering.\nCreated as a personal study in TCG-style narrative illustration.\nAvailable for fantasy and TCG card art commissions.",
+  "artUrl": "https://www.artstation.com/artwork/1NdZZK"
+ },
+ {
+  "title": "Liliana Vess",
+  "src": "assets/mtg/mtgthumb_04.jpg",
+  "imgs": [
+   "assets/mtg/m03_00_b95eb3.jpg",
+   "assets/mtg/m03_01_011141.jpg",
+   "assets/mtg/m03_02_dc9d58.jpg"
+  ],
+  "desc": "Fan art of Liliana Vess from Magic: The Gathering.\nCreated as a personal study in TCG-style narrative illustration.",
+  "artUrl": "https://www.artstation.com/artwork/Bkgx56"
+ }
+]

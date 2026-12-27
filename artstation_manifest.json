@@ -1,0 +1,1378 @@
+{
+  "cover": "assets/ggac/banner.jpg",
+  "avatar": "assets/ggac/avatar.jpg",
+  "groups": [
+    {
+      "name": "All",
+      "count": 55,
+      "items": [
+        {
+          "title": "Winter Is Coming",
+          "src": "assets/an/anthumb_01.jpg",
+          "imgs": [
+            "assets/an/an00_00.jpg",
+            "assets/an/an00_01.jpg"
+          ],
+          "desc": "The long cold closes in. No ground left behind them, no way back — only raised banners, level blades, and the dead rising to join the stand.",
+          "artUrl": "https://www.artstation.com/artwork/o0WQ5m"
+        },
+        {
+          "title": "Anomaly Investigator Series — rest",
+          "src": "assets/an/anthumb_02.jpg",
+          "imgs": [
+            "assets/an/an01_00.jpg",
+            "assets/an/an01_01.jpg",
+            "assets/an/an01_02.jpg"
+          ],
+          "desc": "Anomaly Investigator\nHuman-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/kwG96A",
+          "bili": {
+            "bvid": "BV1mSCWzuEVz",
+            "title": "【绘画过程】—异闻调查员系列—休息—绘画思路分享"
+          }
+        },
+        {
+          "title": "Anomaly Investigator Series — Records",
+          "src": "assets/an/anthumb_03.jpg",
+          "imgs": [
+            "assets/an/an02_00.jpg",
+            "assets/an/an02_01.jpg"
+          ],
+          "desc": "Anomaly Investigator\nHuman-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/G1mdVN",
+          "bili": {
+            "bvid": "BV12ekrzJE3y",
+            "title": "【绘画过程】—异闻调查员系列—记录"
+          }
+        },
+        {
+          "title": "Alley Aberration",
+          "src": "assets/an/anthumb_04.jpg",
+          "imgs": [
+            "assets/an/an03_00.jpg"
+          ],
+          "desc": "Anomaly Investigator\nHuman-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/vzE2Nx",
+          "bili": {
+            "bvid": "BV1AB1xzGEiV",
+            "title": "【绘画过程】—异闻调查员系列—暗巷畸变"
+          }
+        },
+        {
+          "title": "Anomaly Investigator",
+          "src": "assets/an/anthumb_05.jpg",
+          "imgs": [
+            "assets/an/an04_00.jpg"
+          ],
+          "desc": "Human-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/XaPk60",
+          "bili": {
+            "bvid": "BV1G5sq6REyE",
+            "title": "【绘画过程】—异闻调查员系列"
+          }
+        },
+        {
+          "title": "The Contaminated Knights: Full Chapter 1 Roster",
+          "src": "assets/ggac/tck0.jpg",
+          "imgs": [
+            "assets/works/98vrPy_00.jpg",
+            "assets/works/98vrPy_01.jpg",
+            "assets/works/98vrPy_02.jpg",
+            "assets/works/98vrPy_03.jpg",
+            "assets/works/98vrPy_04.jpg",
+            "assets/works/98vrPy_05.jpg",
+            "assets/works/98vrPy_06.jpg",
+            "assets/works/98vrPy_07.jpg",
+            "assets/works/98vrPy_08.jpg"
+          ],
+          "desc": "Full chapter 1 group portrait for my dark fantasy series \"The Contaminated\".\nAll 8 corrupted knights from the first chapter are gathered here: Mantis Prelate, Lionfish Knight, Golden Scarab Knight, Lichen Knight, Cephalopod Knight, Tiger Beetle Knight, Lichen Three-armed Sellsword and Coral Sponge Knight.\nEach character is mutated by a unique parasitic creature from underground and deep sea.\nCheck out this collection to view every single standalone character piece!",
+          "artUrl": "https://www.artstation.com/artwork/98vrPy"
+        },
+        {
+          "title": "Coral Sponge Knight | The Contaminated Series",
+          "src": "assets/ggac/tck1.jpg",
+          "imgs": [
+            "assets/works/P6zD2n_00.jpg",
+            "assets/works/P6zD2n_01.jpg",
+            "assets/works/P6zD2n_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA female knight corrupted by deep-sea coral and porous sponge parasites.\nHer entire upper body is completely covered in branching red coral growths, forming an organic textured collar inspired by 3D printed sculptural fashion; her skin has developed a unique alien texture, and her tattered robe has sprouted scattered coral polyps.",
+          "artUrl": "https://www.artstation.com/artwork/P6zD2n"
+        },
+        {
+          "title": "Tiger Beetle Knight | The Contaminated Series",
+          "src": "assets/ggac/tck2.jpg",
+          "imgs": [
+            "assets/works/AZ3Wbz_00.jpg",
+            "assets/works/AZ3Wbz_01.jpg",
+            "assets/works/AZ3Wbz_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nHis helmet merges with tiger beetle elytra and glowing purple octopus tentacles; pauldrons are covered in metallic beetle carapace, and octopus tentacles hang down from his waist as tattered battle skirt. He wields a jagged greatsword corroded by parasitic secretion.\nDesign development includes early digital concept sketches and 3D sculpting studies.",
+          "artUrl": "https://www.artstation.com/artwork/AZ3Wbz"
+        },
+        {
+          "title": "Lichen Three-armed Sellsword | The Contaminated Series",
+          "src": "assets/ggac/tck3_as_cover.jpg",
+          "imgs": [
+            "assets/works/zx2o3m_00.jpg",
+            "assets/works/zx2o3m_01.jpg",
+            "assets/works/zx2o3m_02.jpg",
+            "assets/works/zx2o3m_03.jpg",
+            "assets/works/zx2o3m_04.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA mutated wandering sellsword corrupted by crustose lichen fungus, gifted with three parasitic arms for dual-sword combat.\nHis entire skull is fully covered in cracked lichen texture, sculpted in 3DCoat during the head modeling phase; he wears worn medieval mercenary cloak, tattered linen garment and layered chainmail.",
+          "artUrl": "https://www.artstation.com/artwork/zx2o3m"
+        },
+        {
+          "title": "Mantis Prelate | The Contaminated Series",
+          "src": "assets/ggac/tck4.jpg",
+          "imgs": [
+            "assets/works/4Nwv28_00.jpg",
+            "assets/works/4Nwv28_01.jpg",
+            "assets/works/4Nwv28_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA corrupted church prelate fused with predatory mantis parasite.\nHis bishop’s mitre-shaped helmet merges with mantis facial carapace and blazing orange compound eyes; pauldrons evolve into jagged mantis raptorial foreclaws, fitted over deep blue ceremonial clerical mantle and vintage renaissance clergy attire.\nCheck out my profile for the rest of The Contaminated Knights series!",
+          "artUrl": "https://www.artstation.com/artwork/4Nwv28"
+        },
+        {
+          "title": "Lionfish Knight | The Contaminated Series",
+          "src": "assets/ggac/tck5.jpg",
+          "imgs": [
+            "assets/works/nJoOLr_00.jpg",
+            "assets/works/nJoOLr_01.jpg",
+            "assets/works/nJoOLr_02.jpg",
+            "assets/works/nJoOLr_03.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA female knight corrupted by venomous deep-sea lionfish parasite.\nHer breastplate and helmet fully adopt the contour of lionfish’s striped spiky fins; toxic sharp spines extend outward from armor edges, combining vintage frayed lace long robe and mutated marine exoskeleton into one set of contaminated gear.\nCheck out my profile for the rest of The Contaminated Knights series!",
+          "artUrl": "https://www.artstation.com/artwork/nJoOLr"
+        },
+        {
+          "title": "Golden Scarab Knight | The Contaminated Series",
+          "src": "assets/ggac/tck6.jpg",
+          "imgs": [
+            "assets/works/y49yd3_00.jpg",
+            "assets/works/y49yd3_01.jpg",
+            "assets/works/y49yd3_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA knight corrupted by crystalline underground ore and scarab parasite.\nHis plate armor merged with striped scarab carapace, giant golden crystal grew into his pauldrons and weapon, turning steel into mineral-infused living armor.\nCheck out my profile for the rest of The Contaminated Knights series!",
+          "artUrl": "https://www.artstation.com/artwork/y49yd3"
+        },
+        {
+          "title": "Lichen Knight | The Contaminated Series",
+          "src": "assets/ggac/tck7.jpg",
+          "imgs": [
+            "assets/works/YGX423_00.jpg",
+            "assets/works/YGX423_01.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA knight consumed by ancient forest fungi. Slow-growing lichen has eaten through his leather armor, merging with his skin and turning his sword into a living, crystalline growth. He is no longer a warrior—he is a walking ecosystem, spreading decay wherever he steps.\nDesign inspiration: Common green lichen, tree fungus.",
+          "artUrl": "https://www.artstation.com/artwork/YGX423"
+        },
+        {
+          "title": "Cephalopod Knight | The Contaminated Series",
+          "src": "assets/ggac/tck8.jpg",
+          "imgs": [
+            "assets/works/kNAOdx_00.jpg",
+            "assets/works/kNAOdx_01.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA knight corrupted by deep sea abominations. His helmet has fused with octopus tentacles, and barnacle growths have overtaken his armor, turning his once-holy plate into a living, breathing exoskeleton.\nCheck out my profile for the rest of The Contaminated Knights series!\nDesign inspiration: Giant Pacific octopus, acanthaster.",
+          "artUrl": "https://www.artstation.com/artwork/kNAOdx"
+        },
+        {
+          "title": "Twelve Legions Official TCG Card Art",
+          "src": "assets/tl/tlthumb_01.jpg",
+          "imgs": [
+            "assets/tl/tl_611a443a5c.jpg",
+            "assets/tl/tl_7a993a1bb3.jpg",
+            "assets/tl/tl_83e754e419.jpg",
+            "assets/tl/tl_d18d8f3064.jpg",
+            "assets/tl/tl_98c7f9795a.jpg",
+            "assets/tl/tl_33903e27c4.jpg",
+            "assets/tl/tl_5eef9adb6b.jpg",
+            "assets/tl/tl_50783b390f.jpg",
+            "assets/tl/tl_90e381d919.jpg",
+            "assets/tl/tl_0167d5867d.jpg",
+            "assets/tl/tl_1605c267df.jpg",
+            "assets/tl/tl_2495936170.jpg",
+            "assets/tl/tl_7cf7d6cf15.jpg",
+            "assets/tl/tl_3fd10e573e.jpg",
+            "assets/tl/tl_d5157560b0.jpg",
+            "assets/tl/tl_12103f8f63.jpg",
+            "assets/tl/tl_62077ac33f.jpg",
+            "assets/tl/tl_63f2327b9d.jpg",
+            "assets/tl/tl_dcdf4c7893.jpg"
+          ],
+          "desc": ""
+        },
+        {
+          "title": "Mercenary Column On March | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_02.jpg",
+          "imgs": [
+            "assets/tl/tl_62077ac33f.jpg",
+            "assets/tl/tl_0e81c53c08.jpg",
+            "assets/tl/tl_2ab3f2941c.jpg",
+            "assets/tl/tl_441f8d84ea.jpg",
+            "assets/tl/tl_4f9abd143d.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Mercenary Unit\nArmoured mercenary knights advance in orderly formation through the arid sparse woodland. Equipped with assorted plate armour, individual shields and varied weaponry, the motley cohort marches forward with steady discipline. The cohesive marching formation fully visualises the flexible, deployable combat force characteristic of a mercenary army.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Samurai Divine Arrival | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_03.jpg",
+          "imgs": [
+            "assets/tl/tl_33903e27c4.jpg",
+            "assets/tl/tl_84c07e4cc0.jpg",
+            "assets/tl/tl_4c856cb7b5.jpg",
+            "assets/tl/tl_db80b471ac.jpg",
+            "assets/tl/tl_b66b668119.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Takamagahara Morale.\nA samurai general rides through the burning torii gate, stepping from the realm of gods into the mortal world. Flames rage behind him as his army falls silent, every warrior holding their breath. This is the moment faith becomes fury—one figure, enough to ignite an entire legion's will to fight."
+        },
+        {
+          "title": "Greek Assembly Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_04.jpg",
+          "imgs": [
+            "assets/tl/tl_83e754e419.jpg",
+            "assets/tl/tl_5715a48c2e.jpg",
+            "assets/tl/tl_52561b5821.jpg",
+            "assets/tl/tl_357874a148.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Olympus Morale.\nA statesman stands on the circular rostrum of the assembly, arms outstretched to address the citizens of the polis. As the sun streams through the columns, all eyes turn to him—this is where a city's fate is decided, where individual voices become one unbreakable will.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_05.jpg",
+          "imgs": [
+            "assets/tl/tl_611a443a5c.jpg",
+            "assets/tl/tl_4a82e793ed.jpg",
+            "assets/tl/tl_4a82e793ed.jpg",
+            "assets/tl/tl_c7d34a587f.jpg",
+            "assets/tl/tl_1c65a1b8eb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Asgard Morale.\nA chieftain stands atop broken shields, axe held high to rally his warriors. Fists rise in the dark, every man holding their breath for the charge. This is the quiet before the storm—where shared resolve becomes unbreakable battlefield morale.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Athena Divine Blessing | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_06.jpg",
+          "imgs": [
+            "assets/tl/tl_7cf7d6cf15.jpg",
+            "assets/tl/tl_913b939d39.jpg",
+            "assets/tl/tl_8037b45bef.jpg",
+            "assets/tl/tl_030f516ff5.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Divine Power.\nBlinding holy light radiates outwards behind Athena, goddess of wisdom and war. Three devout worshippers kneel reverently with clasped hands, receiving divine protection and strength passed down from the deity. Gathered faith solidifies into tangible power, casting sacred blessings over the entire legion.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Elven Warlord Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_07.jpg",
+          "imgs": [
+            "assets/tl/tl_d18d8f3064.jpg",
+            "assets/tl/tl_10d3b34400.jpg",
+            "assets/tl/tl_8e0dbb7cf1.jpg",
+            "assets/tl/tl_1bb14dcbfb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Avalon Morale.\nAn elven commander in elaborate silver armor strides through the ancient woodland, four loyal spearmen standing firm behind her. The top light highlights the leader's dignified posture, rallying her troops and stirring the unified fighting will of the Avalon legion.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Cavalry Full Assault | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_08.jpg",
+          "imgs": [
+            "assets/tl/tl_1605c267df.jpg",
+            "assets/tl/tl_110c235ca1.jpg",
+            "assets/tl/tl_f1b5923962.jpg",
+            "assets/tl/tl_df94bb78eb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Full Army Charge.\nLed by the lead knight wielding a drawn longsword, the heavy cavalry unit charges forward through muddy terrain under storm-laden skies. The retinue of mounted lancers follows closely behind, forming an unstoppable assault wave."
+        },
+        {
+          "title": "Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_09.jpg",
+          "imgs": [
+            "assets/tl/tl_d5157560b0.jpg",
+            "assets/tl/tl_62233e1f17.jpg",
+            "assets/tl/tl_974028266e.jpg",
+            "assets/tl/tl_5aa28837c3.jpg",
+            "assets/tl/tl_a6fa86e4b3.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Heavenly Court Morale.\nBeneath bamboo, a lone swordsman with a straw hat stands firm. Facing the assembled crowd behind him, he alone holds the entire troop at bay, radiating overwhelming dominance."
+        },
+        {
+          "title": "Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_10.jpg",
+          "imgs": [
+            "assets/tl/tl_2495936170.jpg",
+            "assets/tl/tl_2d7f33ddd0.jpg",
+            "assets/tl/tl_30bb14078a.jpg",
+            "assets/tl/tl_c190735e79.jpg",
+            "assets/tl/tl_77e3f36c85.jpg",
+            "assets/tl/tl_87e12f2895.jpg",
+            "assets/tl/tl_3e08622ec3.jpg"
+          ],
+          "desc": "The legend of Gram, the sword wielded by the Norse hero Sigurd (personal version)"
+        },
+        {
+          "title": "Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_11.jpg",
+          "imgs": [
+            "assets/tl/tl_98c7f9795a.jpg",
+            "assets/tl/tl_382fba2b63.jpg",
+            "assets/tl/tl_0d5c241dc7.jpg",
+            "assets/tl/tl_e28f6b325a.jpg",
+            "assets/tl/tl_dc2b480af4.jpg",
+            "assets/tl/tl_650ba28b6d.jpg",
+            "assets/tl/tl_12524d0772.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Kusanagi Sword.\nIn Japanese mythology, Susanoo slays the Yamata no Orochi and obtains the Kusanagi-no-Tsurugi (the sword of heaven and earth) from its tail (or body). The image depicts a Japanese samurai sword piercing the head of a ferocious serpent, while multiple serpent heads radiating crimson light howl in agony in the background. A blood moon is obscured by mist in the sky."
+        },
+        {
+          "title": "Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_12.jpg",
+          "imgs": [
+            "assets/tl/tl_90e381d919.jpg",
+            "assets/tl/tl_1987ddc30c.jpg",
+            "assets/tl/tl_2ac6227f3e.jpg",
+            "assets/tl/tl_57c1d96f69.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Louis Mandelan.\nThis artwork is meticulously refined and fully rendered based on the official original character design.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_13.jpg",
+          "imgs": [
+            "assets/tl/tl_50783b390f.jpg",
+            "assets/tl/tl_95fbf0d1e3.jpg",
+            "assets/tl/tl_a8b92c922f.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. This piece is a full reimagining and redesign of the classic original Tomb Guardian character.\nShrouded in tattered linen bandages, the undead sentinel advances through billowing desert flames, glowing eyes cutting through the fiery haze. Ornate antique waist fittings accent his wraithbound frame, and his outstretched limbs carry unyielding menace, faithfully portraying the eternal guardian tasked with defending the ancient pharaonic tomb.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_14.jpg",
+          "imgs": [
+            "assets/tl/tl_dcdf4c7893.jpg",
+            "assets/tl/tl_9470ffa145.jpg",
+            "assets/tl/tl_28caffa671.jpg",
+            "assets/tl/tl_457c1474ba.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Blackbeard Teach.\nThis illustration is a detailed refinement and full rendering based on the official original character design. Dressed in ornate gilded purple captain's coat, the notorious pirate captain holds a flintlock pistol in one hand and a polished cutlass in the other.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio",
+          "src": "assets/tl/tlthumb_15.jpg",
+          "imgs": [
+            "assets/tl/tl_3fd10e573e.jpg",
+            "assets/tl/tl_a4061bd1c8.jpg",
+            "assets/tl/tl_e3fc37023c.jpg",
+            "assets/tl/tl_2ffc864355.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Sun City Morale.\nBathed in backlight from the glowing pyramid, the pharaoh spreads his arms and chants ancient spells. Mummies break free from the desert dust and rise one by one to answer his summons. He revives the long-slumbering tomb guardians and unites the entire undead army to boost battlefield morale.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Heavy Armored Footman | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_16.jpg",
+          "imgs": [
+            "assets/tl/tl_63f2327b9d.jpg",
+            "assets/tl/tl_f4e570fb5f.jpg",
+            "assets/tl/tl_281261eed2.jpg",
+            "assets/tl/tl_0ec33a5fdb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Heavy Soldier.\nClad in full solid plate armor and tattered crimson cloak, the heavily equipped warrior rests one gauntleted hand atop an enormous elaborately carved shield. The gloomy storm clouds loom overhead, highlighting the unit's sturdy defensive build and unshakable frontline presence on the battlefield.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Pit Trap Ambush | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_17.jpg",
+          "imgs": [
+            "assets/tl/tl_0167d5867d.jpg",
+            "assets/tl/tl_5065ed24bf.jpg",
+            "assets/tl/tl_f938b28e39.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Pit Trap.\nArmored knights plummet upside down into a stone dungeon trap chamber, falling onto a sturdy iron mesh net below. Bright light pours down from the ceiling opening, paired with flickering wall torches to highlight the deadly ambush.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Knight Truce Negotiation | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_18.jpg",
+          "imgs": [
+            "assets/tl/tl_12103f8f63.jpg",
+            "assets/tl/tl_ec5bc042e6.jpg",
+            "assets/tl/tl_637d7fe3c4.jpg",
+            "assets/tl/tl_733a6a9205.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Peace Negotiation.\nBeneath the full moon, two fully armoured knights sit facing each other across a tavern wooden table. Scrolls and tankards rest between them, with the spires of a medieval castle looming outside the stone archway.Night cold light falls over the opposing armored warriors, with a hidden longsword and an unsigned scroll laid out on the table, filling the quiet night with tense, solemn diplomatic atmosphere"
+        },
+        {
+          "title": "Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_19.jpg",
+          "imgs": [
+            "assets/tl/tl_5eef9adb6b.jpg",
+            "assets/tl/tl_69c7a7a732.jpg",
+            "assets/tl/tl_28e90f7888.jpg",
+            "assets/tl/tl_ab251bb598.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Absolute Defense.\nSpartan hoplites interlock their bronze shields and form a tight phalanx inside the mountain gorge. The overlapping shield wall constructs an impenetrable barrier. my holding firm to fend off all enemy advances."
+        },
+        {
+          "title": "Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_20.jpg",
+          "imgs": [
+            "assets/tl/tl_7a993a1bb3.jpg",
+            "assets/tl/tl_3814960a06.jpg",
+            "assets/tl/tl_801b1325a2.jpg",
+            "assets/tl/tl_d2d918e9d9.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Ankh Stele.\nThe stele bearing the glowing Ankh symbol hovers suspended in midair, radiating sacred golden light. As beams of divine power pour down, the mummified tomb guardians awaken once again from their rest. The Ankh, emblem of life and rebirth, perfectly visualises the card's core revival mechanic, summoning the eternal sentinels back to battle.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "MTG Fan Art: Eldrazi Horror",
+          "src": "assets/mtg/mtgthumb_01.jpg",
+          "imgs": [
+            "assets/mtg/m00_00_fb039a.jpg",
+            "assets/mtg/m00_01_813d8d.jpg",
+            "assets/mtg/m00_02_38d26b.jpg",
+            "assets/mtg/m00_03_e442bb.jpg"
+          ],
+          "desc": "This is my fan art concept for a Magic: The Gathering \"Eldrazi Horror\" creature design.\nWhen crafting this entity from the Blind Eternities, my goal was to evoke a sense of Lovecraftian cosmic horror and absolute dread. I contrasted its signature chalk-white, eyeless bone mask with the glossy, undulating purple tentacles. To anchor this otherworldly beast in reality, I conducted deep visual research into the textures of pahoehoe lava flows and eroded coastal rock formations.\nRegarding the production pipeline, the chaotic, multi-limbed anatomy was sculpted in 3D Coat, while the volcanic ash-field environment and initial lighting setup were built in Blender.The final stage was completed by painting in Photoshop.\nThe project showcases the final painting, multi-angle sculpts, raw renders, and my geological reference mood board. Hope you enjoy it!",
+          "artUrl": "https://www.artstation.com/artwork/9Bwyvy"
+        },
+        {
+          "title": "MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)",
+          "src": "assets/mtg/mtgthumb_02.jpg",
+          "imgs": [
+            "assets/mtg/m01_00_bd8da4.jpg",
+            "assets/mtg/m01_01_36e3a1.jpg",
+            "assets/mtg/m01_02_a36fe3.jpg"
+          ],
+          "desc": "This is my fan art concept for a Magic: The Gathering \"Basic Land - Island\".\nWhen designing this landscape, I wanted to move away from the traditional \"sunny beach and palm trees\" trope, opting instead for a high-fantasy, alien-world vibe. I crafted these massive, entwined, bone-like stone pillars left behind by an ancient, forgotten civilization, framed against a colossal semi-circular arch bridging the sky. My goal was to evoke a sense of majestic grandeur and quiet awe.\nIn terms of execution, I blended digital painting with traditional gouache and oil-style textures. I also added tiny waterbirds at the base to serve as a real-world scale reference, dramatically enhancing the towering magnitude of the environment.\nHope you guys like it!",
+          "artUrl": "https://www.artstation.com/artwork/3ERAkv"
+        },
+        {
+          "title": "Chandra Nalaar",
+          "src": "assets/mtg/mtgthumb_03.jpg",
+          "imgs": [
+            "assets/mtg/m02_00_0f3152.jpg",
+            "assets/mtg/m02_01_409652.jpg",
+            "assets/mtg/m02_02_002187.jpg"
+          ],
+          "desc": "Fan art of Chandra Nalaar from Magic: The Gathering.\nCreated as a personal study in TCG-style narrative illustration.\nAvailable for fantasy and TCG card art commissions.",
+          "artUrl": "https://www.artstation.com/artwork/1NdZZK"
+        },
+        {
+          "title": "Liliana Vess",
+          "src": "assets/mtg/mtgthumb_04.jpg",
+          "imgs": [
+            "assets/mtg/m03_00_b95eb3.jpg",
+            "assets/mtg/m03_01_011141.jpg",
+            "assets/mtg/m03_02_dc9d58.jpg"
+          ],
+          "desc": "Fan art of Liliana Vess from Magic: The Gathering.\nCreated as a personal study in TCG-style narrative illustration.",
+          "artUrl": "https://www.artstation.com/artwork/Bkgx56"
+        },
+        {
+          "title": "Environment explorations",
+          "src": "assets/fan/fanthumb_01.jpg",
+          "imgs": [
+            "assets/fan/f00_00.jpg",
+            "assets/fan/f00_01.jpg",
+            "assets/fan/f00_02.jpg",
+            "assets/fan/f00_03.jpg",
+            "assets/fan/f00_04.jpg",
+            "assets/fan/f00_05.jpg"
+          ],
+          "desc": "Exploring fantastical design inspired by TongKonan architecture.",
+          "artUrl": "https://www.artstation.com/artwork/wrmaZX"
+        },
+        {
+          "title": "Fantasy Horror Weapon Workshop",
+          "src": "assets/fan/fanthumb_02.jpg",
+          "imgs": [
+            "assets/fan/f01_00.jpg",
+            "assets/fan/f01_01.jpg",
+            "assets/fan/f01_02.jpg",
+            "assets/fan/f01_03.jpg"
+          ],
+          "desc": "This is a fantastical workshop of terror weapons, featuring crafting chambers, chambers for sale, a realm of eerie fantasies, skeletons, and a world of enchantment.",
+          "artUrl": "https://www.artstation.com/artwork/L4mbbA"
+        },
+        {
+          "title": "church",
+          "src": "assets/fan/fanthumb_03.jpg",
+          "imgs": [
+            "assets/fan/f02_00.jpg",
+            "assets/fan/f02_01.jpg",
+            "assets/fan/f02_02.jpg"
+          ],
+          "desc": "Concept Art Designed for the Church of the God of War, Based on the Lore of Lord of the Mysteries.\nFinally, import the models into UE5 to view them",
+          "artUrl": "https://www.artstation.com/artwork/nJPEXK"
+        },
+        {
+          "title": "OLD LONDON",
+          "src": "assets/fan/fanthumb_04.jpg",
+          "imgs": [
+            "assets/fan/f03_00.jpg",
+            "assets/fan/f03_00.jpg",
+            "assets/fan/f03_02.jpg"
+          ],
+          "desc": "This is a personal piece I’ve had in mind and wanted to create for ages, and I finally managed to finish it this week. Hope you like it.\nThe models are from KitBash3D, with some from Sketchfab—all CC0 models. These color keyframes were drawn based on these models.\nAvailable for game environment, urban architecture & dark fantasy scene concept commissions.\nCheck my portfolio for original contaminated knight series & more dark fantasy environment arts.",
+          "artUrl": "https://www.artstation.com/artwork/x3bnLr"
+        },
+        {
+          "title": "Abyssal Duel | Dark Fantasy Battle Scene & Character Design",
+          "src": "assets/fan/fanthumb_05.jpg",
+          "imgs": [
+            "assets/fan/f04_00.jpg",
+            "assets/fan/f04_00.jpg",
+            "assets/fan/f04_02.jpg",
+            "assets/fan/f04_03.jpg",
+            "assets/fan/f04_04.jpg",
+            "assets/fan/f04_05.jpg"
+          ],
+          "desc": "Original dark fantasy concept art depicting two warriors facing off against a multi-armed abyssal creature in an ancient ruined temple.\nFull production process:\n1. 4 thumbnail composition sketches to explore dynamic poses\n2. 3D blockout in 3DCoat for accurate perspective and lighting\n3. Value study and grayscale rendering\n4. Character design for both warriors and the creature\n5. Final color grading and detail work in Photoshop\nSoftware: Photoshop, 3DCoat\nAvailable for game concept art, creature design and TCG illustration commissions. DM for rates and availability.",
+          "artUrl": "https://www.artstation.com/artwork/RKrewm"
+        },
+        {
+          "title": "tribe",
+          "src": "assets/fan/fanthumb_06.jpg",
+          "imgs": [
+            "assets/fan/f05_00.jpg",
+            "assets/fan/f05_01.jpg",
+            "assets/fan/f05_02.jpg"
+          ],
+          "desc": "In the realm of fantasy, a fantastical tribe of mystical beings resides in elevated wooden structures.\nThe character is based on a photo.",
+          "artUrl": "https://www.artstation.com/artwork/YGOnld"
+        },
+        {
+          "title": "Fantasy world magician fighting monsters",
+          "src": "assets/fan/fanthumb_07.jpg",
+          "imgs": [
+            "assets/fan/f06_00.jpg",
+            "assets/fan/f06_00.jpg",
+            "assets/fan/f06_02.jpg",
+            "assets/fan/f06_03.jpg",
+            "assets/fan/f06_04.jpg"
+          ],
+          "desc": "Fantasy world magician fighting monsters\nBald Wizard Series, fighting against stone monsters!",
+          "artUrl": "https://www.artstation.com/artwork/nJdXne"
+        },
+        {
+          "title": "《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City",
+          "src": "assets/fan/fanthumb_08.jpg",
+          "imgs": [
+            "assets/fan/f07_00.jpg",
+            "assets/fan/f07_01.jpg",
+            "assets/fan/f07_02.jpg",
+            "assets/fan/f07_03.jpg",
+            "assets/fan/f07_04.jpg",
+            "assets/fan/f07_05.jpg"
+          ],
+          "desc": "Quickly designed a concept art for the concept scene of Silver City in the Land Abandoned by the Gods from the novel Lord of the Mysteries, rapidly creating the voxel modeling in 3DCoat and finalizing the rendering in Photoshop.\nQuickly Building a Scene Showcase in UE5",
+          "artUrl": "https://www.artstation.com/artwork/0lVN1G"
+        },
+        {
+          "title": "The Purifier - Character Concept & 3D Workflow",
+          "src": "assets/fan/fanthumb_09.jpg",
+          "imgs": [
+            "assets/fan/f08_00.jpg",
+            "assets/fan/f08_01.jpg",
+            "assets/fan/f08_02.jpg",
+            "assets/fan/f08_03.jpg",
+            "assets/fan/f08_04.jpg",
+            "assets/fan/f08_05.jpg",
+            "assets/fan/f08_06.jpg"
+          ],
+          "desc": "Plague Doctor / The Purifier — Tactical Survival Concept\nConcept:\nDeep within the hazardous ruins of the Dark Zone, shrouded in toxic mist and relentless conflict, whispers spread of the enigmatic \"Plague Doctor\". Never revealing a face, the figure emerges from dense fog accompanied only by the sharp, pungent scent of volatile reagents.\nNeither a savior of lives nor a mindless marauder, this figure walks the razor's edge between life and death as an uncompromising \"Purifier\". Equipped with a heavy, custom-built pressurized aerosol dispersal and filtration rig, they command the battlefield through engineered chemical clouds, reclaiming scavenged resources and executing their own brand of ruthless judgment across the wasteland.\nDesign Pipeline:\nSilhouette Exploration & Iteration ➔ 3D Base Sculpting ➔ 2D Material Detailing & Atmosphere Overpaint",
+          "artUrl": "https://www.artstation.com/artwork/Y8G3r3"
+        },
+        {
+          "title": "The Birth of the Witch — Character Concept Design",
+          "src": "assets/fan/fanthumb_10.jpg",
+          "imgs": [
+            "assets/fan/f09_00.jpg",
+            "assets/fan/f09_01.jpg",
+            "assets/fan/f09_02.jpg"
+          ],
+          "desc": "\"Drowned in the icy deep, her remaining nobility turned into a cage, and the ocean’s curse became her new source of power.\"\nThis piece tells the story of a noblewoman who was betrayed and cast into forbidden waters. Instead of claiming her life, the ancient aquatic curse forcefully consumed her body and fine attire, transforming her into a cold, mysterious deep-water witch.",
+          "artUrl": "https://www.artstation.com/artwork/rzRgyJ"
+        },
+        {
+          "title": "Work design illustration",
+          "src": "assets/fan/fanthumb_12.jpg",
+          "imgs": [
+            "assets/fan/f11_00.jpg",
+            "assets/fan/f10_00.jpg",
+            "assets/fan/f11_02.jpg",
+            "assets/fan/f11_03.jpg",
+            "assets/fan/f11_04.jpg",
+            "assets/fan/f11_05.jpg",
+            "assets/fan/f11_06.jpg",
+            "assets/fan/f11_07.jpg"
+          ],
+          "desc": "These drawings were done a long time ago—back then, AI didn’t exist yet.",
+          "artUrl": "https://www.artstation.com/artwork/zDJ48m"
+        },
+        {
+          "title": "Megastructure Investigation",
+          "src": "assets/sk/skthumb_04.jpg",
+          "imgs": [
+            "assets/sk/sk03_00.jpg",
+            "assets/sk/sk03_01.jpg",
+            "assets/sk/sk03_02.jpg"
+          ],
+          "desc": "Built using a 3D blockout/sculpting workflow combined with 2D overpaint detailing.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+          "artUrl": "https://www.artstation.com/artwork/5eBReW"
+        },
+        {
+          "title": "Biomechanical Core Ritual - VisDev Study",
+          "src": "assets/sk/skthumb_05.jpg",
+          "imgs": [
+            "assets/sk/sk04_00.jpg",
+            "assets/sk/sk04_01.jpg",
+            "assets/sk/sk04_02.jpg"
+          ],
+          "desc": "A dark sci-fi / biomechanical keyframe concept exploring a forbidden extraction ritual within an industrial containment chamber.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+          "artUrl": "https://www.artstation.com/artwork/lERL2k"
+        },
+        {
+          "title": "The Abyssal Apostle",
+          "src": "assets/sk/skthumb_03.jpg",
+          "imgs": [
+            "assets/sk/sk02_00.jpg",
+            "assets/sk/sk02_01.jpg",
+            "assets/sk/sk02_02.jpg"
+          ],
+          "desc": "Part of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).\nCharacter sculpted in 3DCoat, rendered in Blender.",
+          "artUrl": "https://www.artstation.com/artwork/mOzoJ1"
+        },
+        {
+          "title": "Orbital Radar Array - Hard Surface Exploration",
+          "src": "assets/sk/skthumb_06.jpg",
+          "imgs": [
+            "assets/sk/sk05_00.jpg",
+            "assets/sk/sk05_00.jpg",
+            "assets/sk/sk05_02.jpg"
+          ],
+          "desc": "A vertical keyframe concept exploring a massive deep-space communication array / radar listening post.\nFocused on low-angle monumental scale, functional hard-surface scaffolding, and cold atmospheric backlighting. Developed using a 3D blockout workflow combined with 2D post-processing.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+          "artUrl": "https://www.artstation.com/artwork/lERzaz"
+        },
+        {
+          "title": "Abandoned Factory",
+          "src": "assets/sk/skthumb_01.jpg",
+          "imgs": [
+            "assets/sk/sk00_00.jpg",
+            "assets/sk/sk00_01.jpg"
+          ],
+          "desc": "Workflow combined 3D blockout & lighting setup with 2D paint-over and lens atmosphere refinement.\nNoAI",
+          "artUrl": "https://www.artstation.com/artwork/o00RrL"
+        },
+        {
+          "title": "Sunset Harbor",
+          "src": "assets/sk/skthumb_02.jpg",
+          "imgs": [
+            "assets/sk/sk01_00.jpg",
+            "assets/sk/sk01_00.jpg"
+          ],
+          "desc": "Concept design practice for an industrial harbor at sunset.",
+          "artUrl": "https://www.artstation.com/artwork/q00Ern"
+        }
+      ]
+    },
+    {
+      "name": "二次元",
+      "count": 5,
+      "items": [
+        {
+          "title": "Winter Is Coming",
+          "src": "assets/an/anthumb_01.jpg",
+          "imgs": [
+            "assets/an/an00_00.jpg",
+            "assets/an/an00_01.jpg"
+          ],
+          "desc": "The long cold closes in. No ground left behind them, no way back — only raised banners, level blades, and the dead rising to join the stand.",
+          "artUrl": "https://www.artstation.com/artwork/o0WQ5m"
+        },
+        {
+          "title": "Anomaly Investigator Series — rest",
+          "src": "assets/an/anthumb_02.jpg",
+          "imgs": [
+            "assets/an/an01_00.jpg",
+            "assets/an/an01_01.jpg",
+            "assets/an/an01_02.jpg"
+          ],
+          "desc": "Anomaly Investigator\nHuman-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/kwG96A",
+          "bili": {
+            "bvid": "BV1mSCWzuEVz",
+            "title": "【绘画过程】—异闻调查员系列—休息—绘画思路分享"
+          }
+        },
+        {
+          "title": "Anomaly Investigator Series — Records",
+          "src": "assets/an/anthumb_03.jpg",
+          "imgs": [
+            "assets/an/an02_00.jpg",
+            "assets/an/an02_01.jpg"
+          ],
+          "desc": "Anomaly Investigator\nHuman-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/G1mdVN",
+          "bili": {
+            "bvid": "BV12ekrzJE3y",
+            "title": "【绘画过程】—异闻调查员系列—记录"
+          }
+        },
+        {
+          "title": "Alley Aberration",
+          "src": "assets/an/anthumb_04.jpg",
+          "imgs": [
+            "assets/an/an03_00.jpg"
+          ],
+          "desc": "Anomaly Investigator\nHuman-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/vzE2Nx",
+          "bili": {
+            "bvid": "BV1AB1xzGEiV",
+            "title": "【绘画过程】—异闻调查员系列—暗巷畸变"
+          }
+        },
+        {
+          "title": "Anomaly Investigator",
+          "src": "assets/an/anthumb_05.jpg",
+          "imgs": [
+            "assets/an/an04_00.jpg"
+          ],
+          "desc": "Human-created art, no AI",
+          "artUrl": "https://www.artstation.com/artwork/XaPk60",
+          "bili": {
+            "bvid": "BV1G5sq6REyE",
+            "title": "【绘画过程】—异闻调查员系列"
+          }
+        }
+      ]
+    },
+    {
+      "name": "The Contaminated Knights",
+      "count": 9,
+      "items": [
+        {
+          "title": "The Contaminated Knights: Full Chapter 1 Roster",
+          "src": "assets/ggac/tck0.jpg",
+          "imgs": [
+            "assets/works/98vrPy_00.jpg",
+            "assets/works/98vrPy_01.jpg",
+            "assets/works/98vrPy_02.jpg",
+            "assets/works/98vrPy_03.jpg",
+            "assets/works/98vrPy_04.jpg",
+            "assets/works/98vrPy_05.jpg",
+            "assets/works/98vrPy_06.jpg",
+            "assets/works/98vrPy_07.jpg",
+            "assets/works/98vrPy_08.jpg"
+          ],
+          "desc": "Full chapter 1 group portrait for my dark fantasy series \"The Contaminated\".\nAll 8 corrupted knights from the first chapter are gathered here: Mantis Prelate, Lionfish Knight, Golden Scarab Knight, Lichen Knight, Cephalopod Knight, Tiger Beetle Knight, Lichen Three-armed Sellsword and Coral Sponge Knight.\nEach character is mutated by a unique parasitic creature from underground and deep sea.\nCheck out this collection to view every single standalone character piece!",
+          "artUrl": "https://www.artstation.com/artwork/98vrPy"
+        },
+        {
+          "title": "Coral Sponge Knight | The Contaminated Series",
+          "src": "assets/ggac/tck1.jpg",
+          "imgs": [
+            "assets/works/P6zD2n_00.jpg",
+            "assets/works/P6zD2n_01.jpg",
+            "assets/works/P6zD2n_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA female knight corrupted by deep-sea coral and porous sponge parasites.\nHer entire upper body is completely covered in branching red coral growths, forming an organic textured collar inspired by 3D printed sculptural fashion; her skin has developed a unique alien texture, and her tattered robe has sprouted scattered coral polyps.",
+          "artUrl": "https://www.artstation.com/artwork/P6zD2n"
+        },
+        {
+          "title": "Tiger Beetle Knight | The Contaminated Series",
+          "src": "assets/ggac/tck2.jpg",
+          "imgs": [
+            "assets/works/AZ3Wbz_00.jpg",
+            "assets/works/AZ3Wbz_01.jpg",
+            "assets/works/AZ3Wbz_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nHis helmet merges with tiger beetle elytra and glowing purple octopus tentacles; pauldrons are covered in metallic beetle carapace, and octopus tentacles hang down from his waist as tattered battle skirt. He wields a jagged greatsword corroded by parasitic secretion.\nDesign development includes early digital concept sketches and 3D sculpting studies.",
+          "artUrl": "https://www.artstation.com/artwork/AZ3Wbz"
+        },
+        {
+          "title": "Lichen Three-armed Sellsword | The Contaminated Series",
+          "src": "assets/ggac/tck3_as_cover.jpg",
+          "imgs": [
+            "assets/works/zx2o3m_00.jpg",
+            "assets/works/zx2o3m_01.jpg",
+            "assets/works/zx2o3m_02.jpg",
+            "assets/works/zx2o3m_03.jpg",
+            "assets/works/zx2o3m_04.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA mutated wandering sellsword corrupted by crustose lichen fungus, gifted with three parasitic arms for dual-sword combat.\nHis entire skull is fully covered in cracked lichen texture, sculpted in 3DCoat during the head modeling phase; he wears worn medieval mercenary cloak, tattered linen garment and layered chainmail.",
+          "artUrl": "https://www.artstation.com/artwork/zx2o3m"
+        },
+        {
+          "title": "Mantis Prelate | The Contaminated Series",
+          "src": "assets/ggac/tck4.jpg",
+          "imgs": [
+            "assets/works/4Nwv28_00.jpg",
+            "assets/works/4Nwv28_01.jpg",
+            "assets/works/4Nwv28_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA corrupted church prelate fused with predatory mantis parasite.\nHis bishop’s mitre-shaped helmet merges with mantis facial carapace and blazing orange compound eyes; pauldrons evolve into jagged mantis raptorial foreclaws, fitted over deep blue ceremonial clerical mantle and vintage renaissance clergy attire.\nCheck out my profile for the rest of The Contaminated Knights series!",
+          "artUrl": "https://www.artstation.com/artwork/4Nwv28"
+        },
+        {
+          "title": "Lionfish Knight | The Contaminated Series",
+          "src": "assets/ggac/tck5.jpg",
+          "imgs": [
+            "assets/works/nJoOLr_00.jpg",
+            "assets/works/nJoOLr_01.jpg",
+            "assets/works/nJoOLr_02.jpg",
+            "assets/works/nJoOLr_03.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA female knight corrupted by venomous deep-sea lionfish parasite.\nHer breastplate and helmet fully adopt the contour of lionfish’s striped spiky fins; toxic sharp spines extend outward from armor edges, combining vintage frayed lace long robe and mutated marine exoskeleton into one set of contaminated gear.\nCheck out my profile for the rest of The Contaminated Knights series!",
+          "artUrl": "https://www.artstation.com/artwork/nJoOLr"
+        },
+        {
+          "title": "Golden Scarab Knight | The Contaminated Series",
+          "src": "assets/ggac/tck6.jpg",
+          "imgs": [
+            "assets/works/y49yd3_00.jpg",
+            "assets/works/y49yd3_01.jpg",
+            "assets/works/y49yd3_02.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA knight corrupted by crystalline underground ore and scarab parasite.\nHis plate armor merged with striped scarab carapace, giant golden crystal grew into his pauldrons and weapon, turning steel into mineral-infused living armor.\nCheck out my profile for the rest of The Contaminated Knights series!",
+          "artUrl": "https://www.artstation.com/artwork/y49yd3"
+        },
+        {
+          "title": "Lichen Knight | The Contaminated Series",
+          "src": "assets/ggac/tck7.jpg",
+          "imgs": [
+            "assets/works/YGX423_00.jpg",
+            "assets/works/YGX423_01.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA knight consumed by ancient forest fungi. Slow-growing lichen has eaten through his leather armor, merging with his skin and turning his sword into a living, crystalline growth. He is no longer a warrior—he is a walking ecosystem, spreading decay wherever he steps.\nDesign inspiration: Common green lichen, tree fungus.",
+          "artUrl": "https://www.artstation.com/artwork/YGX423"
+        },
+        {
+          "title": "Cephalopod Knight | The Contaminated Series",
+          "src": "assets/ggac/tck8.jpg",
+          "imgs": [
+            "assets/works/kNAOdx_00.jpg",
+            "assets/works/kNAOdx_01.jpg"
+          ],
+          "desc": "Original character design from my ongoing dark fantasy series \"The Contaminated\".\nA knight corrupted by deep sea abominations. His helmet has fused with octopus tentacles, and barnacle growths have overtaken his armor, turning his once-holy plate into a living, breathing exoskeleton.\nCheck out my profile for the rest of The Contaminated Knights series!\nDesign inspiration: Giant Pacific octopus, acanthaster.",
+          "artUrl": "https://www.artstation.com/artwork/kNAOdx"
+        }
+      ]
+    },
+    {
+      "name": "Twelve Legions | Official TCG Card Art",
+      "count": 20,
+      "items": [
+        {
+          "title": "Twelve Legions Official TCG Card Art",
+          "src": "assets/tl/tlthumb_01.jpg",
+          "imgs": [
+            "assets/tl/tl_611a443a5c.jpg",
+            "assets/tl/tl_7a993a1bb3.jpg",
+            "assets/tl/tl_83e754e419.jpg",
+            "assets/tl/tl_d18d8f3064.jpg",
+            "assets/tl/tl_98c7f9795a.jpg",
+            "assets/tl/tl_33903e27c4.jpg",
+            "assets/tl/tl_5eef9adb6b.jpg",
+            "assets/tl/tl_50783b390f.jpg",
+            "assets/tl/tl_90e381d919.jpg",
+            "assets/tl/tl_0167d5867d.jpg",
+            "assets/tl/tl_1605c267df.jpg",
+            "assets/tl/tl_2495936170.jpg",
+            "assets/tl/tl_7cf7d6cf15.jpg",
+            "assets/tl/tl_3fd10e573e.jpg",
+            "assets/tl/tl_d5157560b0.jpg",
+            "assets/tl/tl_12103f8f63.jpg",
+            "assets/tl/tl_62077ac33f.jpg",
+            "assets/tl/tl_63f2327b9d.jpg",
+            "assets/tl/tl_dcdf4c7893.jpg"
+          ],
+          "desc": ""
+        },
+        {
+          "title": "Mercenary Column On March | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_02.jpg",
+          "imgs": [
+            "assets/tl/tl_62077ac33f.jpg",
+            "assets/tl/tl_0e81c53c08.jpg",
+            "assets/tl/tl_2ab3f2941c.jpg",
+            "assets/tl/tl_441f8d84ea.jpg",
+            "assets/tl/tl_4f9abd143d.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Mercenary Unit\nArmoured mercenary knights advance in orderly formation through the arid sparse woodland. Equipped with assorted plate armour, individual shields and varied weaponry, the motley cohort marches forward with steady discipline. The cohesive marching formation fully visualises the flexible, deployable combat force characteristic of a mercenary army.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Samurai Divine Arrival | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_03.jpg",
+          "imgs": [
+            "assets/tl/tl_33903e27c4.jpg",
+            "assets/tl/tl_84c07e4cc0.jpg",
+            "assets/tl/tl_4c856cb7b5.jpg",
+            "assets/tl/tl_db80b471ac.jpg",
+            "assets/tl/tl_b66b668119.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Takamagahara Morale.\nA samurai general rides through the burning torii gate, stepping from the realm of gods into the mortal world. Flames rage behind him as his army falls silent, every warrior holding their breath. This is the moment faith becomes fury—one figure, enough to ignite an entire legion's will to fight."
+        },
+        {
+          "title": "Greek Assembly Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_04.jpg",
+          "imgs": [
+            "assets/tl/tl_83e754e419.jpg",
+            "assets/tl/tl_5715a48c2e.jpg",
+            "assets/tl/tl_52561b5821.jpg",
+            "assets/tl/tl_357874a148.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Olympus Morale.\nA statesman stands on the circular rostrum of the assembly, arms outstretched to address the citizens of the polis. As the sun streams through the columns, all eyes turn to him—this is where a city's fate is decided, where individual voices become one unbreakable will.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_05.jpg",
+          "imgs": [
+            "assets/tl/tl_611a443a5c.jpg",
+            "assets/tl/tl_4a82e793ed.jpg",
+            "assets/tl/tl_4a82e793ed.jpg",
+            "assets/tl/tl_c7d34a587f.jpg",
+            "assets/tl/tl_1c65a1b8eb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Asgard Morale.\nA chieftain stands atop broken shields, axe held high to rally his warriors. Fists rise in the dark, every man holding their breath for the charge. This is the quiet before the storm—where shared resolve becomes unbreakable battlefield morale.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Athena Divine Blessing | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_06.jpg",
+          "imgs": [
+            "assets/tl/tl_7cf7d6cf15.jpg",
+            "assets/tl/tl_913b939d39.jpg",
+            "assets/tl/tl_8037b45bef.jpg",
+            "assets/tl/tl_030f516ff5.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Divine Power.\nBlinding holy light radiates outwards behind Athena, goddess of wisdom and war. Three devout worshippers kneel reverently with clasped hands, receiving divine protection and strength passed down from the deity. Gathered faith solidifies into tangible power, casting sacred blessings over the entire legion.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Elven Warlord Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_07.jpg",
+          "imgs": [
+            "assets/tl/tl_d18d8f3064.jpg",
+            "assets/tl/tl_10d3b34400.jpg",
+            "assets/tl/tl_8e0dbb7cf1.jpg",
+            "assets/tl/tl_1bb14dcbfb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Avalon Morale.\nAn elven commander in elaborate silver armor strides through the ancient woodland, four loyal spearmen standing firm behind her. The top light highlights the leader's dignified posture, rallying her troops and stirring the unified fighting will of the Avalon legion.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Cavalry Full Assault | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_08.jpg",
+          "imgs": [
+            "assets/tl/tl_1605c267df.jpg",
+            "assets/tl/tl_110c235ca1.jpg",
+            "assets/tl/tl_f1b5923962.jpg",
+            "assets/tl/tl_df94bb78eb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Full Army Charge.\nLed by the lead knight wielding a drawn longsword, the heavy cavalry unit charges forward through muddy terrain under storm-laden skies. The retinue of mounted lancers follows closely behind, forming an unstoppable assault wave."
+        },
+        {
+          "title": "Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_09.jpg",
+          "imgs": [
+            "assets/tl/tl_d5157560b0.jpg",
+            "assets/tl/tl_62233e1f17.jpg",
+            "assets/tl/tl_974028266e.jpg",
+            "assets/tl/tl_5aa28837c3.jpg",
+            "assets/tl/tl_a6fa86e4b3.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Heavenly Court Morale.\nBeneath bamboo, a lone swordsman with a straw hat stands firm. Facing the assembled crowd behind him, he alone holds the entire troop at bay, radiating overwhelming dominance."
+        },
+        {
+          "title": "Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_10.jpg",
+          "imgs": [
+            "assets/tl/tl_2495936170.jpg",
+            "assets/tl/tl_2d7f33ddd0.jpg",
+            "assets/tl/tl_30bb14078a.jpg",
+            "assets/tl/tl_c190735e79.jpg",
+            "assets/tl/tl_77e3f36c85.jpg",
+            "assets/tl/tl_87e12f2895.jpg",
+            "assets/tl/tl_3e08622ec3.jpg"
+          ],
+          "desc": "The legend of Gram, the sword wielded by the Norse hero Sigurd (personal version)"
+        },
+        {
+          "title": "Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_11.jpg",
+          "imgs": [
+            "assets/tl/tl_98c7f9795a.jpg",
+            "assets/tl/tl_382fba2b63.jpg",
+            "assets/tl/tl_0d5c241dc7.jpg",
+            "assets/tl/tl_e28f6b325a.jpg",
+            "assets/tl/tl_dc2b480af4.jpg",
+            "assets/tl/tl_650ba28b6d.jpg",
+            "assets/tl/tl_12524d0772.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Kusanagi Sword.\nIn Japanese mythology, Susanoo slays the Yamata no Orochi and obtains the Kusanagi-no-Tsurugi (the sword of heaven and earth) from its tail (or body). The image depicts a Japanese samurai sword piercing the head of a ferocious serpent, while multiple serpent heads radiating crimson light howl in agony in the background. A blood moon is obscured by mist in the sky."
+        },
+        {
+          "title": "Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_12.jpg",
+          "imgs": [
+            "assets/tl/tl_90e381d919.jpg",
+            "assets/tl/tl_1987ddc30c.jpg",
+            "assets/tl/tl_2ac6227f3e.jpg",
+            "assets/tl/tl_57c1d96f69.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Louis Mandelan.\nThis artwork is meticulously refined and fully rendered based on the official original character design.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_13.jpg",
+          "imgs": [
+            "assets/tl/tl_50783b390f.jpg",
+            "assets/tl/tl_95fbf0d1e3.jpg",
+            "assets/tl/tl_a8b92c922f.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. This piece is a full reimagining and redesign of the classic original Tomb Guardian character.\nShrouded in tattered linen bandages, the undead sentinel advances through billowing desert flames, glowing eyes cutting through the fiery haze. Ornate antique waist fittings accent his wraithbound frame, and his outstretched limbs carry unyielding menace, faithfully portraying the eternal guardian tasked with defending the ancient pharaonic tomb.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_14.jpg",
+          "imgs": [
+            "assets/tl/tl_dcdf4c7893.jpg",
+            "assets/tl/tl_9470ffa145.jpg",
+            "assets/tl/tl_28caffa671.jpg",
+            "assets/tl/tl_457c1474ba.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Blackbeard Teach.\nThis illustration is a detailed refinement and full rendering based on the official original character design. Dressed in ornate gilded purple captain's coat, the notorious pirate captain holds a flintlock pistol in one hand and a polished cutlass in the other.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio",
+          "src": "assets/tl/tlthumb_15.jpg",
+          "imgs": [
+            "assets/tl/tl_3fd10e573e.jpg",
+            "assets/tl/tl_a4061bd1c8.jpg",
+            "assets/tl/tl_e3fc37023c.jpg",
+            "assets/tl/tl_2ffc864355.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Sun City Morale.\nBathed in backlight from the glowing pyramid, the pharaoh spreads his arms and chants ancient spells. Mummies break free from the desert dust and rise one by one to answer his summons. He revives the long-slumbering tomb guardians and unites the entire undead army to boost battlefield morale.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Heavy Armored Footman | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_16.jpg",
+          "imgs": [
+            "assets/tl/tl_63f2327b9d.jpg",
+            "assets/tl/tl_f4e570fb5f.jpg",
+            "assets/tl/tl_281261eed2.jpg",
+            "assets/tl/tl_0ec33a5fdb.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Heavy Soldier.\nClad in full solid plate armor and tattered crimson cloak, the heavily equipped warrior rests one gauntleted hand atop an enormous elaborately carved shield. The gloomy storm clouds loom overhead, highlighting the unit's sturdy defensive build and unshakable frontline presence on the battlefield.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Pit Trap Ambush | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_17.jpg",
+          "imgs": [
+            "assets/tl/tl_0167d5867d.jpg",
+            "assets/tl/tl_5065ed24bf.jpg",
+            "assets/tl/tl_f938b28e39.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Pit Trap.\nArmored knights plummet upside down into a stone dungeon trap chamber, falling onto a sturdy iron mesh net below. Bright light pours down from the ceiling opening, paired with flickering wall torches to highlight the deadly ambush.\nOpen for TCG illustration and fantasy character design commissions."
+        },
+        {
+          "title": "Knight Truce Negotiation | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_18.jpg",
+          "imgs": [
+            "assets/tl/tl_12103f8f63.jpg",
+            "assets/tl/tl_ec5bc042e6.jpg",
+            "assets/tl/tl_637d7fe3c4.jpg",
+            "assets/tl/tl_733a6a9205.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Peace Negotiation.\nBeneath the full moon, two fully armoured knights sit facing each other across a tavern wooden table. Scrolls and tankards rest between them, with the spires of a medieval castle looming outside the stone archway.Night cold light falls over the opposing armored warriors, with a hidden longsword and an unsigned scroll laid out on the table, filling the quiet night with tense, solemn diplomatic atmosphere"
+        },
+        {
+          "title": "Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_19.jpg",
+          "imgs": [
+            "assets/tl/tl_5eef9adb6b.jpg",
+            "assets/tl/tl_69c7a7a732.jpg",
+            "assets/tl/tl_28e90f7888.jpg",
+            "assets/tl/tl_ab251bb598.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Absolute Defense.\nSpartan hoplites interlock their bronze shields and form a tight phalanx inside the mountain gorge. The overlapping shield wall constructs an impenetrable barrier. my holding firm to fend off all enemy advances."
+        },
+        {
+          "title": "Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions",
+          "src": "assets/tl/tlthumb_20.jpg",
+          "imgs": [
+            "assets/tl/tl_7a993a1bb3.jpg",
+            "assets/tl/tl_3814960a06.jpg",
+            "assets/tl/tl_801b1325a2.jpg",
+            "assets/tl/tl_d2d918e9d9.jpg"
+          ],
+          "desc": "Official card artwork for the Twelve Legions tabletop game. Official card name: Ankh Stele.\nThe stele bearing the glowing Ankh symbol hovers suspended in midair, radiating sacred golden light. As beams of divine power pour down, the mummified tomb guardians awaken once again from their rest. The Ankh, emblem of life and rebirth, perfectly visualises the card's core revival mechanic, summoning the eternal sentinels back to battle.\nOpen for TCG illustration and fantasy character design commissions."
+        }
+      ]
+    },
+    {
+      "name": "Magic: The Gathering Fan Art",
+      "count": 4,
+      "items": [
+        {
+          "title": "MTG Fan Art: Eldrazi Horror",
+          "src": "assets/mtg/mtgthumb_01.jpg",
+          "imgs": [
+            "assets/mtg/m00_00_fb039a.jpg",
+            "assets/mtg/m00_01_813d8d.jpg",
+            "assets/mtg/m00_02_38d26b.jpg",
+            "assets/mtg/m00_03_e442bb.jpg"
+          ],
+          "desc": "This is my fan art concept for a Magic: The Gathering \"Eldrazi Horror\" creature design.\nWhen crafting this entity from the Blind Eternities, my goal was to evoke a sense of Lovecraftian cosmic horror and absolute dread. I contrasted its signature chalk-white, eyeless bone mask with the glossy, undulating purple tentacles. To anchor this otherworldly beast in reality, I conducted deep visual research into the textures of pahoehoe lava flows and eroded coastal rock formations.\nRegarding the production pipeline, the chaotic, multi-limbed anatomy was sculpted in 3D Coat, while the volcanic ash-field environment and initial lighting setup were built in Blender.The final stage was completed by painting in Photoshop.\nThe project showcases the final painting, multi-angle sculpts, raw renders, and my geological reference mood board. Hope you enjoy it!",
+          "artUrl": "https://www.artstation.com/artwork/9Bwyvy"
+        },
+        {
+          "title": "MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)",
+          "src": "assets/mtg/mtgthumb_02.jpg",
+          "imgs": [
+            "assets/mtg/m01_00_bd8da4.jpg",
+            "assets/mtg/m01_01_36e3a1.jpg",
+            "assets/mtg/m01_02_a36fe3.jpg"
+          ],
+          "desc": "This is my fan art concept for a Magic: The Gathering \"Basic Land - Island\".\nWhen designing this landscape, I wanted to move away from the traditional \"sunny beach and palm trees\" trope, opting instead for a high-fantasy, alien-world vibe. I crafted these massive, entwined, bone-like stone pillars left behind by an ancient, forgotten civilization, framed against a colossal semi-circular arch bridging the sky. My goal was to evoke a sense of majestic grandeur and quiet awe.\nIn terms of execution, I blended digital painting with traditional gouache and oil-style textures. I also added tiny waterbirds at the base to serve as a real-world scale reference, dramatically enhancing the towering magnitude of the environment.\nHope you guys like it!",
+          "artUrl": "https://www.artstation.com/artwork/3ERAkv"
+        },
+        {
+          "title": "Chandra Nalaar",
+          "src": "assets/mtg/mtgthumb_03.jpg",
+          "imgs": [
+            "assets/mtg/m02_00_0f3152.jpg",
+            "assets/mtg/m02_01_409652.jpg",
+            "assets/mtg/m02_02_002187.jpg"
+          ],
+          "desc": "Fan art of Chandra Nalaar from Magic: The Gathering.\nCreated as a personal study in TCG-style narrative illustration.\nAvailable for fantasy and TCG card art commissions.",
+          "artUrl": "https://www.artstation.com/artwork/1NdZZK"
+        },
+        {
+          "title": "Liliana Vess",
+          "src": "assets/mtg/mtgthumb_04.jpg",
+          "imgs": [
+            "assets/mtg/m03_00_b95eb3.jpg",
+            "assets/mtg/m03_01_011141.jpg",
+            "assets/mtg/m03_02_dc9d58.jpg"
+          ],
+          "desc": "Fan art of Liliana Vess from Magic: The Gathering.\nCreated as a personal study in TCG-style narrative illustration.",
+          "artUrl": "https://www.artstation.com/artwork/Bkgx56"
+        }
+      ]
+    },
+    {
+      "name": "Fantasy Concept Art",
+      "count": 11,
+      "items": [
+        {
+          "title": "Environment explorations",
+          "src": "assets/fan/fanthumb_01.jpg",
+          "imgs": [
+            "assets/fan/f00_00.jpg",
+            "assets/fan/f00_01.jpg",
+            "assets/fan/f00_02.jpg",
+            "assets/fan/f00_03.jpg",
+            "assets/fan/f00_04.jpg",
+            "assets/fan/f00_05.jpg"
+          ],
+          "desc": "Exploring fantastical design inspired by TongKonan architecture.",
+          "artUrl": "https://www.artstation.com/artwork/wrmaZX"
+        },
+        {
+          "title": "Fantasy Horror Weapon Workshop",
+          "src": "assets/fan/fanthumb_02.jpg",
+          "imgs": [
+            "assets/fan/f01_00.jpg",
+            "assets/fan/f01_01.jpg",
+            "assets/fan/f01_02.jpg",
+            "assets/fan/f01_03.jpg"
+          ],
+          "desc": "This is a fantastical workshop of terror weapons, featuring crafting chambers, chambers for sale, a realm of eerie fantasies, skeletons, and a world of enchantment.",
+          "artUrl": "https://www.artstation.com/artwork/L4mbbA"
+        },
+        {
+          "title": "church",
+          "src": "assets/fan/fanthumb_03.jpg",
+          "imgs": [
+            "assets/fan/f02_00.jpg",
+            "assets/fan/f02_01.jpg",
+            "assets/fan/f02_02.jpg"
+          ],
+          "desc": "Concept Art Designed for the Church of the God of War, Based on the Lore of Lord of the Mysteries.\nFinally, import the models into UE5 to view them",
+          "artUrl": "https://www.artstation.com/artwork/nJPEXK"
+        },
+        {
+          "title": "OLD LONDON",
+          "src": "assets/fan/fanthumb_04.jpg",
+          "imgs": [
+            "assets/fan/f03_00.jpg",
+            "assets/fan/f03_00.jpg",
+            "assets/fan/f03_02.jpg"
+          ],
+          "desc": "This is a personal piece I’ve had in mind and wanted to create for ages, and I finally managed to finish it this week. Hope you like it.\nThe models are from KitBash3D, with some from Sketchfab—all CC0 models. These color keyframes were drawn based on these models.\nAvailable for game environment, urban architecture & dark fantasy scene concept commissions.\nCheck my portfolio for original contaminated knight series & more dark fantasy environment arts.",
+          "artUrl": "https://www.artstation.com/artwork/x3bnLr"
+        },
+        {
+          "title": "Abyssal Duel | Dark Fantasy Battle Scene & Character Design",
+          "src": "assets/fan/fanthumb_05.jpg",
+          "imgs": [
+            "assets/fan/f04_00.jpg",
+            "assets/fan/f04_00.jpg",
+            "assets/fan/f04_02.jpg",
+            "assets/fan/f04_03.jpg",
+            "assets/fan/f04_04.jpg",
+            "assets/fan/f04_05.jpg"
+          ],
+          "desc": "Original dark fantasy concept art depicting two warriors facing off against a multi-armed abyssal creature in an ancient ruined temple.\nFull production process:\n1. 4 thumbnail composition sketches to explore dynamic poses\n2. 3D blockout in 3DCoat for accurate perspective and lighting\n3. Value study and grayscale rendering\n4. Character design for both warriors and the creature\n5. Final color grading and detail work in Photoshop\nSoftware: Photoshop, 3DCoat\nAvailable for game concept art, creature design and TCG illustration commissions. DM for rates and availability.",
+          "artUrl": "https://www.artstation.com/artwork/RKrewm"
+        },
+        {
+          "title": "tribe",
+          "src": "assets/fan/fanthumb_06.jpg",
+          "imgs": [
+            "assets/fan/f05_00.jpg",
+            "assets/fan/f05_01.jpg",
+            "assets/fan/f05_02.jpg"
+          ],
+          "desc": "In the realm of fantasy, a fantastical tribe of mystical beings resides in elevated wooden structures.\nThe character is based on a photo.",
+          "artUrl": "https://www.artstation.com/artwork/YGOnld"
+        },
+        {
+          "title": "Fantasy world magician fighting monsters",
+          "src": "assets/fan/fanthumb_07.jpg",
+          "imgs": [
+            "assets/fan/f06_00.jpg",
+            "assets/fan/f06_00.jpg",
+            "assets/fan/f06_02.jpg",
+            "assets/fan/f06_03.jpg",
+            "assets/fan/f06_04.jpg"
+          ],
+          "desc": "Fantasy world magician fighting monsters\nBald Wizard Series, fighting against stone monsters!",
+          "artUrl": "https://www.artstation.com/artwork/nJdXne"
+        },
+        {
+          "title": "《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City",
+          "src": "assets/fan/fanthumb_08.jpg",
+          "imgs": [
+            "assets/fan/f07_00.jpg",
+            "assets/fan/f07_01.jpg",
+            "assets/fan/f07_02.jpg",
+            "assets/fan/f07_03.jpg",
+            "assets/fan/f07_04.jpg",
+            "assets/fan/f07_05.jpg"
+          ],
+          "desc": "Quickly designed a concept art for the concept scene of Silver City in the Land Abandoned by the Gods from the novel Lord of the Mysteries, rapidly creating the voxel modeling in 3DCoat and finalizing the rendering in Photoshop.\nQuickly Building a Scene Showcase in UE5",
+          "artUrl": "https://www.artstation.com/artwork/0lVN1G"
+        },
+        {
+          "title": "The Purifier - Character Concept & 3D Workflow",
+          "src": "assets/fan/fanthumb_09.jpg",
+          "imgs": [
+            "assets/fan/f08_00.jpg",
+            "assets/fan/f08_01.jpg",
+            "assets/fan/f08_02.jpg",
+            "assets/fan/f08_03.jpg",
+            "assets/fan/f08_04.jpg",
+            "assets/fan/f08_05.jpg",
+            "assets/fan/f08_06.jpg"
+          ],
+          "desc": "Plague Doctor / The Purifier — Tactical Survival Concept\nConcept:\nDeep within the hazardous ruins of the Dark Zone, shrouded in toxic mist and relentless conflict, whispers spread of the enigmatic \"Plague Doctor\". Never revealing a face, the figure emerges from dense fog accompanied only by the sharp, pungent scent of volatile reagents.\nNeither a savior of lives nor a mindless marauder, this figure walks the razor's edge between life and death as an uncompromising \"Purifier\". Equipped with a heavy, custom-built pressurized aerosol dispersal and filtration rig, they command the battlefield through engineered chemical clouds, reclaiming scavenged resources and executing their own brand of ruthless judgment across the wasteland.\nDesign Pipeline:\nSilhouette Exploration & Iteration ➔ 3D Base Sculpting ➔ 2D Material Detailing & Atmosphere Overpaint",
+          "artUrl": "https://www.artstation.com/artwork/Y8G3r3"
+        },
+        {
+          "title": "The Birth of the Witch — Character Concept Design",
+          "src": "assets/fan/fanthumb_10.jpg",
+          "imgs": [
+            "assets/fan/f09_00.jpg",
+            "assets/fan/f09_01.jpg",
+            "assets/fan/f09_02.jpg"
+          ],
+          "desc": "\"Drowned in the icy deep, her remaining nobility turned into a cage, and the ocean’s curse became her new source of power.\"\nThis piece tells the story of a noblewoman who was betrayed and cast into forbidden waters. Instead of claiming her life, the ancient aquatic curse forcefully consumed her body and fine attire, transforming her into a cold, mysterious deep-water witch.",
+          "artUrl": "https://www.artstation.com/artwork/rzRgyJ"
+        },
+        {
+          "title": "Work design illustration",
+          "src": "assets/fan/fanthumb_12.jpg",
+          "imgs": [
+            "assets/fan/f11_00.jpg",
+            "assets/fan/f10_00.jpg",
+            "assets/fan/f11_02.jpg",
+            "assets/fan/f11_03.jpg",
+            "assets/fan/f11_04.jpg",
+            "assets/fan/f11_05.jpg",
+            "assets/fan/f11_06.jpg",
+            "assets/fan/f11_07.jpg"
+          ],
+          "desc": "These drawings were done a long time ago—back then, AI didn’t exist yet.",
+          "artUrl": "https://www.artstation.com/artwork/zDJ48m"
+        }
+      ]
+    },
+    {
+      "name": "3D Sketches & Studies",
+      "count": 6,
+      "items": [
+        {
+          "title": "Megastructure Investigation",
+          "src": "assets/sk/skthumb_04.jpg",
+          "imgs": [
+            "assets/sk/sk03_00.jpg",
+            "assets/sk/sk03_01.jpg",
+            "assets/sk/sk03_02.jpg"
+          ],
+          "desc": "Built using a 3D blockout/sculpting workflow combined with 2D overpaint detailing.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+          "artUrl": "https://www.artstation.com/artwork/5eBReW"
+        },
+        {
+          "title": "Biomechanical Core Ritual - VisDev Study",
+          "src": "assets/sk/skthumb_05.jpg",
+          "imgs": [
+            "assets/sk/sk04_00.jpg",
+            "assets/sk/sk04_01.jpg",
+            "assets/sk/sk04_02.jpg"
+          ],
+          "desc": "A dark sci-fi / biomechanical keyframe concept exploring a forbidden extraction ritual within an industrial containment chamber.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+          "artUrl": "https://www.artstation.com/artwork/lERL2k"
+        },
+        {
+          "title": "The Abyssal Apostle",
+          "src": "assets/sk/skthumb_03.jpg",
+          "imgs": [
+            "assets/sk/sk02_00.jpg",
+            "assets/sk/sk02_01.jpg",
+            "assets/sk/sk02_02.jpg"
+          ],
+          "desc": "Part of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).\nCharacter sculpted in 3DCoat, rendered in Blender.",
+          "artUrl": "https://www.artstation.com/artwork/mOzoJ1"
+        },
+        {
+          "title": "Orbital Radar Array - Hard Surface Exploration",
+          "src": "assets/sk/skthumb_06.jpg",
+          "imgs": [
+            "assets/sk/sk05_00.jpg",
+            "assets/sk/sk05_00.jpg",
+            "assets/sk/sk05_02.jpg"
+          ],
+          "desc": "A vertical keyframe concept exploring a massive deep-space communication array / radar listening post.\nFocused on low-angle monumental scale, functional hard-surface scaffolding, and cold atmospheric backlighting. Developed using a 3D blockout workflow combined with 2D post-processing.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+          "artUrl": "https://www.artstation.com/artwork/lERzaz"
+        },
+        {
+          "title": "Abandoned Factory",
+          "src": "assets/sk/skthumb_01.jpg",
+          "imgs": [
+            "assets/sk/sk00_00.jpg",
+            "assets/sk/sk00_01.jpg"
+          ],
+          "desc": "Workflow combined 3D blockout & lighting setup with 2D paint-over and lens atmosphere refinement.\nNoAI",
+          "artUrl": "https://www.artstation.com/artwork/o00RrL"
+        },
+        {
+          "title": "Sunset Harbor",
+          "src": "assets/sk/skthumb_02.jpg",
+          "imgs": [
+            "assets/sk/sk01_00.jpg",
+            "assets/sk/sk01_00.jpg"
+          ],
+          "desc": "Concept design practice for an industrial harbor at sunset.",
+          "artUrl": "https://www.artstation.com/artwork/q00Ern"
+        }
+      ]
+    }
+  ]
+}

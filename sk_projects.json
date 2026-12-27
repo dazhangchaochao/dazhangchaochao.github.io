@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Megastructure Investigation",
+    "src": "assets/sk/skthumb_04.jpg",
+    "imgs": [
+      "assets/sk/sk03_00.jpg",
+      "assets/sk/sk03_01.jpg",
+      "assets/sk/sk03_02.jpg"
+    ],
+    "desc": "Built using a 3D blockout/sculpting workflow combined with 2D overpaint detailing.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+    "artUrl": "https://www.artstation.com/artwork/5eBReW"
+  },
+  {
+    "title": "Biomechanical Core Ritual - VisDev Study",
+    "src": "assets/sk/skthumb_05.jpg",
+    "imgs": [
+      "assets/sk/sk04_00.jpg",
+      "assets/sk/sk04_01.jpg",
+      "assets/sk/sk04_02.jpg"
+    ],
+    "desc": "A dark sci-fi / biomechanical keyframe concept exploring a forbidden extraction ritual within an industrial containment chamber.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+    "artUrl": "https://www.artstation.com/artwork/lERL2k"
+  },
+  {
+    "title": "The Abyssal Apostle",
+    "src": "assets/sk/skthumb_03.jpg",
+    "imgs": [
+      "assets/sk/sk02_00.jpg",
+      "assets/sk/sk02_01.jpg",
+      "assets/sk/sk02_02.jpg"
+    ],
+    "desc": "Part of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).\nCharacter sculpted in 3DCoat, rendered in Blender.",
+    "artUrl": "https://www.artstation.com/artwork/mOzoJ1"
+  },
+  {
+    "title": "Orbital Radar Array - Hard Surface Exploration",
+    "src": "assets/sk/skthumb_06.jpg",
+    "imgs": [
+      "assets/sk/sk05_00.jpg",
+      "assets/sk/sk05_00.jpg",
+      "assets/sk/sk05_02.jpg"
+    ],
+    "desc": "A vertical keyframe concept exploring a massive deep-space communication array / radar listening post.\nFocused on low-angle monumental scale, functional hard-surface scaffolding, and cold atmospheric backlighting. Developed using a 3D blockout workflow combined with 2D post-processing.\nPart of the 3D Concept Exploration series.\n100% human-created artwork (Strictly No AI).",
+    "artUrl": "https://www.artstation.com/artwork/lERzaz"
+  },
+  {
+    "title": "Abandoned Factory",
+    "src": "assets/sk/skthumb_01.jpg",
+    "imgs": [
+      "assets/sk/sk00_00.jpg",
+      "assets/sk/sk00_01.jpg"
+    ],
+    "desc": "Workflow combined 3D blockout & lighting setup with 2D paint-over and lens atmosphere refinement.\nNoAI",
+    "artUrl": "https://www.artstation.com/artwork/o00RrL"
+  },
+  {
+    "title": "Sunset Harbor",
+    "src": "assets/sk/skthumb_02.jpg",
+    "imgs": [
+      "assets/sk/sk01_00.jpg",
+      "assets/sk/sk01_00.jpg"
+    ],
+    "desc": "Concept design practice for an industrial harbor at sunset.",
+    "artUrl": "https://www.artstation.com/artwork/q00Ern"
+  }
+]
