@@ -12,4 +12,4 @@
 - `assets/`：网页引用的全部封面、缩略图与作品详情图
 - `generate_site.py`：读取 `artstation_manifest.json` 生成 `index.html`
 - `build_artstation_manifest.py`：汇总各分类 `*_projects.json` 生成 `artstation_manifest.json`
-- `sync_github.py`：从本地主目录同步最新页面与图片并推送 main 分支
+
