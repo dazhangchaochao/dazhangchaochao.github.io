@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大张超超 · Portfolio</title>
+<style>
+  :root {
+    --bg:#181818; --bar:#101010; --panel:#222; --card:#262626; --line:#303030;
+    --text:#eeeeee; --muted:#9a9a9a; --accent:#00b9e6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text);
+    font-family:"Noto Sans SC","Segoe UI",system-ui,-apple-system,sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  img { display:block; }
+
+  /* 顶栏 */
+  .topbar { background:var(--bar); display:flex; align-items:center; gap:26px;
+    padding:14px 28px; position:sticky; top:0; z-index:20; }
+  .brand { font-weight:800; font-size:19px; letter-spacing:.5px; }
+  .brand span { color:var(--accent); }
+  .topbar nav { display:flex; gap:20px; font-size:14px; color:var(--muted); }
+  .topbar nav a:hover { color:var(--text); }
+  .topbar .spacer { flex:1; }
+  .topbar .mail { font-size:13px; color:var(--muted); }
+
+  /* 横幅 */
+  .banner { height:250px; overflow:hidden; }
+  .banner img { width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+
+  .wrap { max-width:1500px; margin:0 auto; padding:0 26px 110px; }
+
+  /* 资料行 */
+  .profile { display:flex; align-items:center; gap:16px; margin:26px 0 8px; }
+  .avatar { width:64px; height:64px; border-radius:50%; overflow:hidden;
+    border:2px solid var(--line); flex:none; }
+  .avatar img { width:100%; height:100%; object-fit:cover; }
+  .profile h1 { font-size:24px; font-weight:800; }
+  .profile p { color:var(--muted); font-size:14px; margin-top:4px; }
+
+  /* 作品墙标题行 */
+  .head-row { display:flex; align-items:baseline; gap:14px; margin:22px 0 18px; }
+  .head-row h2 { font-size:28px; font-weight:800; }
+  .head-row .num { color:var(--muted); font-size:15px; }
+
+  /* 作品墙 */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:26px 18px; }
+  .tile { cursor:pointer; }
+  .tile-body { display:flex; gap:5px; height:210px; }
+  .cover { flex:1; border-radius:6px; overflow:hidden; background:var(--card); }
+  .cover img { width:100%; height:100%; object-fit:cover; transition:transform .25s ease; }
+  .tile:hover .cover img { transform:scale(1.04); }
+  .thumbs { width:84px; display:flex; flex-direction:column; gap:5px; flex:none; }
+  .thumb { flex:1; min-height:0; border-radius:6px; overflow:hidden; background:var(--card); }
+  .thumb img { width:100%; height:100%; object-fit:cover; }
+  .tile-meta { display:flex; justify-content:space-between; align-items:center;
+    margin-top:9px; padding-right:2px; }
+  .tile-title { font-size:15px; }
+  .tile-count { color:var(--muted); font-size:14px; }
+
+  /* 视图 */
+  .view { display:none; }
+  .view.active { display:block; }
+
+  /* 专辑页（仿 ArtStation album） */
+  .btn-back { margin-left:auto; align-self:center; background:var(--panel); border:1px solid var(--line);
+    color:#fff; border-radius:18px; padding:7px 16px; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .btn-back:hover { background:#2c2c2c; }
+  .album-tabs { display:flex; flex-wrap:wrap; gap:6px 28px; margin:0 0 20px; }
+  .album-tabs button { background:none; border:0; color:#c5c5c5; font:inherit; font-size:16px; font-weight:600;
+    padding:0 0 10px; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap; }
+  .album-tabs button:hover { color:#fff; }
+  .album-tabs button.active { color:#fff; border-bottom-color:var(--accent); }
+  .album-grid { margin:0 -2px; }
+  .album-panel { display:none; grid-template-columns:repeat(4,1fr); }
+  .album-panel.active { display:grid; }
+  .a-card { position:relative; padding:2px; cursor:zoom-in; }
+  .a-img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:4px; background:var(--card); }
+  .a-overlay { position:absolute; inset:2px; border-radius:4px; padding:16px 8px;
+    display:flex; align-items:flex-end;
+    background:linear-gradient(179.28deg, rgba(0,0,0,0) 16.08%, rgba(0,0,0,.8) 99.14%);
+    opacity:0; transition:opacity .22s ease; pointer-events:none; }
+  .a-card:hover .a-overlay { opacity:1; }
+  .a-ava { width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; }
+  .a-info { margin-left:12px; min-width:0; }
+  .a-title { font-size:14px; font-weight:700; line-height:1.2; color:#fff;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .a-author { font-size:12px; color:#e6e6ea; margin-top:3px; }
+
+  /* 作品详情页（仿 ArtStation project 页面：多图竖排 + 标题简介） */
+  .proj-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:22px 0 16px; }
+  .proj-head h2 { font-size:22px; font-weight:800; min-width:0; }
+  .proj-nav { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .proj-nav button { background:var(--panel); border:1px solid var(--line); color:#fff; border-radius:18px;
+    padding:7px 16px; font-size:14px; cursor:pointer; }
+  .proj-nav button:hover:not(:disabled) { background:#2c2c2c; }
+  .proj-nav button:disabled { opacity:.35; cursor:default; }
+  .proj-count { color:var(--muted); font-size:14px; min-width:48px; text-align:center; }
+  .proj-panel { display:none; }
+  .proj-panel.active { display:block; }
+  .p-main { max-width:1100px; margin:0 auto; background:#141414; border:1px solid #232323; border-radius:6px;
+    overflow:hidden; padding-bottom:36px; }
+  .p-img { width:100%; height:auto; cursor:zoom-in; background:#111; }
+  .p-video-wrap { padding:20px 32px 4px; background:#141414; }
+  .p-video-box { position:relative; width:100%; padding-top:56.25%; background:#000; border-radius:4px; overflow:hidden; }
+  .p-video-box iframe { position:absolute; left:0; top:0; width:100%; height:100%; border:0; }
+  .p-video-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:12px 0 8px; font-size:14px; }
+  .p-video-tag { color:var(--muted); font-size:12px; border:1px solid #3a3a3a; border-radius:3px; padding:2px 7px; }
+  .p-video-link { color:var(--accent); }
+  .p-video-link:hover { text-decoration:underline; }
+  .p-info { padding:28px 32px 0; }
+  .p-info h3 { font-size:24px; font-weight:800; margin-bottom:14px; }
+  .p-desc { color:#cfcfcf; font-size:15px; line-height:1.75; }
+  .p-desc p { margin-bottom:10px; }
+  .p-meta { display:flex; align-items:center; gap:12px; margin-top:24px; padding-top:20px; border-top:1px solid #262626; }
+  .p-ava { width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+  .p-name { font-size:15px; font-weight:700; }
+  .p-role { font-size:13px; color:var(--muted); margin-top:2px; }
+  .p-aslink { margin-left:auto; color:var(--accent); font-size:14px; }
+  .p-aslink:hover { text-decoration:underline; }
+
+  .about { max-width:860px; margin:6px 0 30px; }
+  .about .row { display:flex; align-items:flex-start; gap:20px; padding:14px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .about .label { width:200px; color:var(--muted); flex:none; }
+  .about .val { flex:1; min-width:0; line-height:1.7; overflow-wrap:break-word; }
+  .about .links { display:flex; flex-wrap:wrap; gap:16px; }
+  .about .links a { color:var(--accent); }
+
+  /* 底部胶囊标签 */
+  .dock { position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    background:#f2f2f2; border-radius:26px; padding:5px; display:flex; gap:2px;
+    box-shadow:0 8px 28px rgba(0,0,0,.45); z-index:30; }
+  .dock button { border:0; background:transparent; color:#1a1a1a; font-size:14px;
+    padding:9px 22px; border-radius:20px; cursor:pointer; font-weight:600; }
+  .dock button.active { background:#161616; color:#fff; }
+
+  /* 单图放大灯箱 */
+  .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.95); z-index:50; display:none;
+    align-items:center; justify-content:center; padding:30px; cursor:zoom-out; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:100%; max-height:100%; object-fit:contain; }
+
+  @media (max-width:1100px) {
+    .album-panel { grid-template-columns:repeat(3,1fr); }
+  }
+  @media (max-width:640px) {
+    .banner { height:150px; }
+    .topbar nav { display:none; }
+    .topbar .mail { display:none; }
+    .tile-body { height:170px; }
+    .thumbs { width:64px; }
+    .dock button { padding:9px 16px; }
+    .album-tabs { gap:4px 18px; }
+    .album-tabs button { font-size:14px; }
+    .album-panel { grid-template-columns:repeat(2,1fr); }
+    .proj-head { gap:8px 10px; }
+    .proj-head h2 { font-size:18px; flex:1 1 100%; order:3; margin:4px 0 2px; min-width:0; overflow-wrap:break-word; }
+    .proj-head .btn-back { font-size:13px; padding:7px 12px; }
+    .proj-nav { gap:6px; flex-wrap:nowrap; flex-shrink:0; }
+    .proj-nav button { padding:7px 10px; font-size:13px; white-space:nowrap; }
+    .proj-count { font-size:12px; }
+    .p-info { padding:20px 18px 0; }
+    .p-video-wrap { padding:14px 14px 2px; }
+    .p-video-link { display:inline-block; background:var(--accent); color:#101010; font-weight:700; font-size:13px; padding:9px 13px; border-radius:6px; margin-top:4px; }
+    .wrap { padding-left:18px; padding-right:18px; }
+    .about .row { flex-direction:column; gap:4px; padding:12px 0; }
+    .about .label { width:auto; font-size:13px; }
+    .p-meta { flex-wrap:wrap; }
+    .p-aslink { margin-left:0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#portfolio">大张超超<span>.</span></a>
+  <nav>
+    <a href="#portfolio" data-nav="portfolio">Portfolio</a>
+    <a href="#about" data-nav="about">About</a>
+  </nav>
+  <div class="spacer"></div>
+  <span class="mail">hosheazhang1@gmail.com</span>
+</header>
+
+<div class="banner"><img src="assets/ggac/banner.jpg" alt="banner"></div>
+
+<main class="wrap">
+  <div class="profile">
+    <div class="avatar"><img src="assets/ggac/avatar.jpg" alt="avatar"></div>
+    <div>
+      <h1>大张超超</h1>
+      <p>Freelance Designer · 插画 / 概念设计</p>
+    </div>
+  </div>
+
+  <section id="portfolio" class="view active">
+    <div class="head-row"><h2>Portfolio</h2><span class="num">55 artworks</span></div>
+    <div class="grid">
+      <article class="tile" data-group="0">
+        <div class="tile-body">
+          <div class="cover"><img src="assets/an/anthumb_01.jpg" alt="Winter Is Coming"></div>
+          <div class="thumbs"><div class="thumb"><img src="assets/an/anthumb_02.jpg" alt="Anomaly Investigator Series — rest"></div><div class="thumb"><img src="assets/an/anthumb_03.jpg" alt="Anomaly Investigator Series — Records"></div><div class="thumb"><img src="assets/an/anthumb_04.jpg" alt="Alley Aberration"></div></div>
+        </div>
+        <div class="tile-meta">
+          <span class="tile-title">二次元</span>
+          <span class="tile-count">5</span>
+        </div>
+      </article>
+
+      <article class="tile" data-group="1">
+        <div class="tile-body">
+          <div class="cover"><img src="assets/ggac/tck0.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster"></div>
+          <div class="thumbs"><div class="thumb"><img src="assets/ggac/tck1.jpg" alt="Coral Sponge Knight | The Contaminated Series"></div><div class="thumb"><img src="assets/ggac/tck2.jpg" alt="Tiger Beetle Knight | The Contaminated Series"></div><div class="thumb"><img src="assets/ggac/tck3_as_cover.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series"></div></div>
+        </div>
+        <div class="tile-meta">
+          <span class="tile-title">The Contaminated Knights</span>
+          <span class="tile-count">9</span>
+        </div>
+      </article>
+
+      <article class="tile" data-group="2">
+        <div class="tile-body">
+          <div class="cover"><img src="assets/tl/tlthumb_01.jpg" alt="Twelve Legions Official TCG Card Art"></div>
+          <div class="thumbs"><div class="thumb"><img src="assets/tl/tlthumb_02.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions"></div><div class="thumb"><img src="assets/tl/tlthumb_03.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions"></div><div class="thumb"><img src="assets/tl/tlthumb_04.jpg" alt="Greek Assembly Rally | Commercial TCG Art for Twelve Legions"></div></div>
+        </div>
+        <div class="tile-meta">
+          <span class="tile-title">Twelve Legions | Official TCG Card Art</span>
+          <span class="tile-count">20</span>
+        </div>
+      </article>
+
+      <article class="tile" data-group="3">
+        <div class="tile-body">
+          <div class="cover"><img src="assets/mtg/mtgthumb_01.jpg" alt="MTG Fan Art: Eldrazi Horror"></div>
+          <div class="thumbs"><div class="thumb"><img src="assets/mtg/mtgthumb_02.jpg" alt="MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)"></div><div class="thumb"><img src="assets/mtg/mtgthumb_03.jpg" alt="Chandra Nalaar"></div><div class="thumb"><img src="assets/mtg/mtgthumb_04.jpg" alt="Liliana Vess"></div></div>
+        </div>
+        <div class="tile-meta">
+          <span class="tile-title">Magic: The Gathering Fan Art</span>
+          <span class="tile-count">4</span>
+        </div>
+      </article>
+
+      <article class="tile" data-group="4">
+        <div class="tile-body">
+          <div class="cover"><img src="assets/fan/fanthumb_01.jpg" alt="Environment explorations"></div>
+          <div class="thumbs"><div class="thumb"><img src="assets/fan/fanthumb_02.jpg" alt="Fantasy Horror Weapon Workshop"></div><div class="thumb"><img src="assets/fan/fanthumb_03.jpg" alt="church"></div><div class="thumb"><img src="assets/fan/fanthumb_04.jpg" alt="OLD LONDON"></div></div>
+        </div>
+        <div class="tile-meta">
+          <span class="tile-title">Fantasy Concept Art</span>
+          <span class="tile-count">11</span>
+        </div>
+      </article>
+
+      <article class="tile" data-group="5">
+        <div class="tile-body">
+          <div class="cover"><img src="assets/sk/skthumb_04.jpg" alt="Megastructure Investigation"></div>
+          <div class="thumbs"><div class="thumb"><img src="assets/sk/skthumb_05.jpg" alt="Biomechanical Core Ritual - VisDev Study"></div><div class="thumb"><img src="assets/sk/skthumb_03.jpg" alt="The Abyssal Apostle"></div><div class="thumb"><img src="assets/sk/skthumb_06.jpg" alt="Orbital Radar Array - Hard Surface Exploration"></div></div>
+        </div>
+        <div class="tile-meta">
+          <span class="tile-title">3D Sketches &amp; Studies</span>
+          <span class="tile-count">6</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="album" class="view">
+    <div class="head-row">
+      <h2>Portfolio</h2><span class="num" id="albumNum"></span>
+      <button class="btn-back" id="albumBack">← 返回分类</button>
+    </div>
+    <div class="album-tabs" id="albumTabs">
+    <button data-i="0">二次元</button>
+    <button data-i="1">The Contaminated Knights</button>
+    <button data-i="2">Twelve Legions | Official TCG Card Art</button>
+    <button data-i="3">Magic: The Gathering Fan Art</button>
+    <button data-i="4">Fantasy Concept Art</button>
+    <button data-i="5">3D Sketches &amp; Studies</button>
+    </div>
+    <div class="album-grid" id="albumGrid">
+    <div class="album-panel" data-gi="0">
+        <div class="a-card" data-i="0">
+          <img class="a-img" src="assets/an/anthumb_01.jpg" alt="Winter Is Coming" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Winter Is Coming</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="1">
+          <img class="a-img" src="assets/an/anthumb_02.jpg" alt="Anomaly Investigator Series — rest" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Anomaly Investigator Series — rest</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="2">
+          <img class="a-img" src="assets/an/anthumb_03.jpg" alt="Anomaly Investigator Series — Records" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Anomaly Investigator Series — Records</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="3">
+          <img class="a-img" src="assets/an/anthumb_04.jpg" alt="Alley Aberration" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Alley Aberration</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="4">
+          <img class="a-img" src="assets/an/anthumb_05.jpg" alt="Anomaly Investigator" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Anomaly Investigator</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="album-panel" data-gi="1">
+        <div class="a-card" data-i="0">
+          <img class="a-img" src="assets/ggac/tck0.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">The Contaminated Knights: Full Chapter 1 Roster</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="1">
+          <img class="a-img" src="assets/ggac/tck1.jpg" alt="Coral Sponge Knight | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Coral Sponge Knight | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="2">
+          <img class="a-img" src="assets/ggac/tck2.jpg" alt="Tiger Beetle Knight | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Tiger Beetle Knight | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="3">
+          <img class="a-img" src="assets/ggac/tck3_as_cover.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Lichen Three-armed Sellsword | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="4">
+          <img class="a-img" src="assets/ggac/tck4.jpg" alt="Mantis Prelate | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Mantis Prelate | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="5">
+          <img class="a-img" src="assets/ggac/tck5.jpg" alt="Lionfish Knight | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Lionfish Knight | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="6">
+          <img class="a-img" src="assets/ggac/tck6.jpg" alt="Golden Scarab Knight | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Golden Scarab Knight | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="7">
+          <img class="a-img" src="assets/ggac/tck7.jpg" alt="Lichen Knight | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Lichen Knight | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="8">
+          <img class="a-img" src="assets/ggac/tck8.jpg" alt="Cephalopod Knight | The Contaminated Series" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Cephalopod Knight | The Contaminated Series</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="album-panel" data-gi="2">
+        <div class="a-card" data-i="0">
+          <img class="a-img" src="assets/tl/tlthumb_01.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Twelve Legions Official TCG Card Art</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="1">
+          <img class="a-img" src="assets/tl/tlthumb_02.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Mercenary Column On March | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="2">
+          <img class="a-img" src="assets/tl/tlthumb_03.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Samurai Divine Arrival | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="3">
+          <img class="a-img" src="assets/tl/tlthumb_04.jpg" alt="Greek Assembly Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Greek Assembly Rally | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="4">
+          <img class="a-img" src="assets/tl/tlthumb_05.jpg" alt="Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="5">
+          <img class="a-img" src="assets/tl/tlthumb_06.jpg" alt="Athena Divine Blessing | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Athena Divine Blessing | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="6">
+          <img class="a-img" src="assets/tl/tlthumb_07.jpg" alt="Elven Warlord Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Elven Warlord Rally | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="7">
+          <img class="a-img" src="assets/tl/tlthumb_08.jpg" alt="Cavalry Full Assault | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Cavalry Full Assault | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="8">
+          <img class="a-img" src="assets/tl/tlthumb_09.jpg" alt="Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="9">
+          <img class="a-img" src="assets/tl/tlthumb_10.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="10">
+          <img class="a-img" src="assets/tl/tlthumb_11.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="11">
+          <img class="a-img" src="assets/tl/tlthumb_12.jpg" alt="Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="12">
+          <img class="a-img" src="assets/tl/tlthumb_13.jpg" alt="Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="13">
+          <img class="a-img" src="assets/tl/tlthumb_14.jpg" alt="Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="14">
+          <img class="a-img" src="assets/tl/tlthumb_15.jpg" alt="Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="15">
+          <img class="a-img" src="assets/tl/tlthumb_16.jpg" alt="Heavy Armored Footman | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Heavy Armored Footman | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="16">
+          <img class="a-img" src="assets/tl/tlthumb_17.jpg" alt="Pit Trap Ambush | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Pit Trap Ambush | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="17">
+          <img class="a-img" src="assets/tl/tlthumb_18.jpg" alt="Knight Truce Negotiation | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Knight Truce Negotiation | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="18">
+          <img class="a-img" src="assets/tl/tlthumb_19.jpg" alt="Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="19">
+          <img class="a-img" src="assets/tl/tlthumb_20.jpg" alt="Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="album-panel" data-gi="3">
+        <div class="a-card" data-i="0">
+          <img class="a-img" src="assets/mtg/mtgthumb_01.jpg" alt="MTG Fan Art: Eldrazi Horror" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">MTG Fan Art: Eldrazi Horror</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="1">
+          <img class="a-img" src="assets/mtg/mtgthumb_02.jpg" alt="MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="2">
+          <img class="a-img" src="assets/mtg/mtgthumb_03.jpg" alt="Chandra Nalaar" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Chandra Nalaar</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="3">
+          <img class="a-img" src="assets/mtg/mtgthumb_04.jpg" alt="Liliana Vess" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Liliana Vess</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="album-panel" data-gi="4">
+        <div class="a-card" data-i="0">
+          <img class="a-img" src="assets/fan/fanthumb_01.jpg" alt="Environment explorations" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Environment explorations</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="1">
+          <img class="a-img" src="assets/fan/fanthumb_02.jpg" alt="Fantasy Horror Weapon Workshop" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Fantasy Horror Weapon Workshop</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="2">
+          <img class="a-img" src="assets/fan/fanthumb_03.jpg" alt="church" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">church</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="3">
+          <img class="a-img" src="assets/fan/fanthumb_04.jpg" alt="OLD LONDON" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">OLD LONDON</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="4">
+          <img class="a-img" src="assets/fan/fanthumb_05.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="5">
+          <img class="a-img" src="assets/fan/fanthumb_06.jpg" alt="tribe" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">tribe</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="6">
+          <img class="a-img" src="assets/fan/fanthumb_07.jpg" alt="Fantasy world magician fighting monsters" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Fantasy world magician fighting monsters</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="7">
+          <img class="a-img" src="assets/fan/fanthumb_08.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="8">
+          <img class="a-img" src="assets/fan/fanthumb_09.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">The Purifier - Character Concept &amp; 3D Workflow</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="9">
+          <img class="a-img" src="assets/fan/fanthumb_10.jpg" alt="The Birth of the Witch — Character Concept Design" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">The Birth of the Witch — Character Concept Design</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="10">
+          <img class="a-img" src="assets/fan/fanthumb_12.jpg" alt="Work design illustration" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Work design illustration</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="album-panel" data-gi="5">
+        <div class="a-card" data-i="0">
+          <img class="a-img" src="assets/sk/skthumb_04.jpg" alt="Megastructure Investigation" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Megastructure Investigation</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="1">
+          <img class="a-img" src="assets/sk/skthumb_05.jpg" alt="Biomechanical Core Ritual - VisDev Study" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Biomechanical Core Ritual - VisDev Study</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="2">
+          <img class="a-img" src="assets/sk/skthumb_03.jpg" alt="The Abyssal Apostle" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">The Abyssal Apostle</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="3">
+          <img class="a-img" src="assets/sk/skthumb_06.jpg" alt="Orbital Radar Array - Hard Surface Exploration" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Orbital Radar Array - Hard Surface Exploration</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="4">
+          <img class="a-img" src="assets/sk/skthumb_01.jpg" alt="Abandoned Factory" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Abandoned Factory</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+        <div class="a-card" data-i="5">
+          <img class="a-img" src="assets/sk/skthumb_02.jpg" alt="Sunset Harbor" loading="lazy">
+          <div class="a-overlay">
+            <img class="a-ava" src="assets/ggac/avatar.jpg" alt="">
+            <div class="a-info">
+              <div class="a-title">Sunset Harbor</div>
+              <div class="a-author">大张超超</div>
+            </div>
+          </div>
+        </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="project" class="view">
+    <div class="proj-head">
+      <button class="btn-back" style="margin-left:0" id="projBack">← 返回专辑</button>
+      <h2 id="projTitle"></h2>
+      <div class="proj-nav">
+        <button id="projPrev">‹ 上一件</button>
+        <span class="proj-count" id="projCount"></span>
+        <button id="projNext">下一件 ›</button>
+      </div>
+    </div>
+    <div id="projWrap">
+    
+      <div class="proj-panel" data-gi="0" data-ii="0">
+        <div class="p-main">
+                  <img class="p-img" src="assets/an/an00_00.jpg" alt="Winter Is Coming" loading="lazy">
+        <img class="p-img" src="assets/an/an00_01.jpg" alt="Winter Is Coming" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Winter Is Coming</h3>
+            <div class="p-desc"><p>The long cold closes in. No ground left behind them, no way back — only raised banners, level blades, and the dead rising to join the stand.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="0" data-ii="1">
+        <div class="p-main">
+                  <img class="p-img" src="assets/an/an01_00.jpg" alt="Anomaly Investigator Series — rest" loading="lazy">
+        <img class="p-img" src="assets/an/an01_01.jpg" alt="Anomaly Investigator Series — rest" loading="lazy">
+        <img class="p-img" src="assets/an/an01_02.jpg" alt="Anomaly Investigator Series — rest" loading="lazy">
+          
+          <div class="p-video-wrap">
+            <div class="p-video-box">
+              <iframe src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV1mSCWzuEVz&amp;autoplay=0" scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy" title="【绘画过程】—异闻调查员系列—休息—绘画思路分享"></iframe>
+            </div>
+            <div class="p-video-bar">
+              <span class="p-video-tag">Bilibili · 绘画过程</span>
+              <a class="p-video-link" href="https://www.bilibili.com/video/BV1mSCWzuEVz/" target="_blank" rel="noopener noreferrer">▶ 【绘画过程】—异闻调查员系列—休息—绘画思路分享</a>
+            </div>
+          </div>
+          <div class="p-info">
+            <h3>Anomaly Investigator Series — rest</h3>
+            <div class="p-desc"><p>Anomaly Investigator</p><p>Human-created art, no AI</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="0" data-ii="2">
+        <div class="p-main">
+                  <img class="p-img" src="assets/an/an02_00.jpg" alt="Anomaly Investigator Series — Records" loading="lazy">
+        <img class="p-img" src="assets/an/an02_01.jpg" alt="Anomaly Investigator Series — Records" loading="lazy">
+          
+          <div class="p-video-wrap">
+            <div class="p-video-box">
+              <iframe src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV12ekrzJE3y&amp;autoplay=0" scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy" title="【绘画过程】—异闻调查员系列—记录"></iframe>
+            </div>
+            <div class="p-video-bar">
+              <span class="p-video-tag">Bilibili · 绘画过程</span>
+              <a class="p-video-link" href="https://www.bilibili.com/video/BV12ekrzJE3y/" target="_blank" rel="noopener noreferrer">▶ 【绘画过程】—异闻调查员系列—记录</a>
+            </div>
+          </div>
+          <div class="p-info">
+            <h3>Anomaly Investigator Series — Records</h3>
+            <div class="p-desc"><p>Anomaly Investigator</p><p>Human-created art, no AI</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="0" data-ii="3">
+        <div class="p-main">
+                  <img class="p-img" src="assets/an/an03_00.jpg" alt="Alley Aberration" loading="lazy">
+          
+          <div class="p-video-wrap">
+            <div class="p-video-box">
+              <iframe src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV1AB1xzGEiV&amp;autoplay=0" scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy" title="【绘画过程】—异闻调查员系列—暗巷畸变"></iframe>
+            </div>
+            <div class="p-video-bar">
+              <span class="p-video-tag">Bilibili · 绘画过程</span>
+              <a class="p-video-link" href="https://www.bilibili.com/video/BV1AB1xzGEiV/" target="_blank" rel="noopener noreferrer">▶ 【绘画过程】—异闻调查员系列—暗巷畸变</a>
+            </div>
+          </div>
+          <div class="p-info">
+            <h3>Alley Aberration</h3>
+            <div class="p-desc"><p>Anomaly Investigator</p><p>Human-created art, no AI</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="0" data-ii="4">
+        <div class="p-main">
+                  <img class="p-img" src="assets/an/an04_00.jpg" alt="Anomaly Investigator" loading="lazy">
+          
+          <div class="p-video-wrap">
+            <div class="p-video-box">
+              <iframe src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV1G5sq6REyE&amp;autoplay=0" scrolling="no" frameborder="0" allowfullscreen="true" loading="lazy" title="【绘画过程】—异闻调查员系列"></iframe>
+            </div>
+            <div class="p-video-bar">
+              <span class="p-video-tag">Bilibili · 绘画过程</span>
+              <a class="p-video-link" href="https://www.bilibili.com/video/BV1G5sq6REyE/" target="_blank" rel="noopener noreferrer">▶ 【绘画过程】—异闻调查员系列</a>
+            </div>
+          </div>
+          <div class="p-info">
+            <h3>Anomaly Investigator</h3>
+            <div class="p-desc"><p>Human-created art, no AI</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="0">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/98vrPy_00.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_01.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_02.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_03.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_04.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_05.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_06.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_07.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+        <img class="p-img" src="assets/works/98vrPy_08.jpg" alt="The Contaminated Knights: Full Chapter 1 Roster" loading="lazy">
+          
+          <div class="p-info">
+            <h3>The Contaminated Knights: Full Chapter 1 Roster</h3>
+            <div class="p-desc"><p>Full chapter 1 group portrait for my dark fantasy series &quot;The Contaminated&quot;.</p><p>All 8 corrupted knights from the first chapter are gathered here: Mantis Prelate, Lionfish Knight, Golden Scarab Knight, Lichen Knight, Cephalopod Knight, Tiger Beetle Knight, Lichen Three-armed Sellsword and Coral Sponge Knight.</p><p>Each character is mutated by a unique parasitic creature from underground and deep sea.</p><p>Check out this collection to view every single standalone character piece!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="1">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/P6zD2n_00.jpg" alt="Coral Sponge Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/P6zD2n_01.jpg" alt="Coral Sponge Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/P6zD2n_02.jpg" alt="Coral Sponge Knight | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Coral Sponge Knight | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A female knight corrupted by deep-sea coral and porous sponge parasites.</p><p>Her entire upper body is completely covered in branching red coral growths, forming an organic textured collar inspired by 3D printed sculptural fashion; her skin has developed a unique alien texture, and her tattered robe has sprouted scattered coral polyps.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="2">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/AZ3Wbz_00.jpg" alt="Tiger Beetle Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/AZ3Wbz_01.jpg" alt="Tiger Beetle Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/AZ3Wbz_02.jpg" alt="Tiger Beetle Knight | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Tiger Beetle Knight | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>His helmet merges with tiger beetle elytra and glowing purple octopus tentacles; pauldrons are covered in metallic beetle carapace, and octopus tentacles hang down from his waist as tattered battle skirt. He wields a jagged greatsword corroded by parasitic secretion.</p><p>Design development includes early digital concept sketches and 3D sculpting studies.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="3">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/zx2o3m_00.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/zx2o3m_01.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/zx2o3m_02.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/zx2o3m_03.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/zx2o3m_04.jpg" alt="Lichen Three-armed Sellsword | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Lichen Three-armed Sellsword | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A mutated wandering sellsword corrupted by crustose lichen fungus, gifted with three parasitic arms for dual-sword combat.</p><p>His entire skull is fully covered in cracked lichen texture, sculpted in 3DCoat during the head modeling phase; he wears worn medieval mercenary cloak, tattered linen garment and layered chainmail.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="4">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/4Nwv28_00.jpg" alt="Mantis Prelate | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/4Nwv28_01.jpg" alt="Mantis Prelate | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/4Nwv28_02.jpg" alt="Mantis Prelate | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Mantis Prelate | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A corrupted church prelate fused with predatory mantis parasite.</p><p>His bishop’s mitre-shaped helmet merges with mantis facial carapace and blazing orange compound eyes; pauldrons evolve into jagged mantis raptorial foreclaws, fitted over deep blue ceremonial clerical mantle and vintage renaissance clergy attire.</p><p>Check out my profile for the rest of The Contaminated Knights series!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="5">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/nJoOLr_00.jpg" alt="Lionfish Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/nJoOLr_01.jpg" alt="Lionfish Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/nJoOLr_02.jpg" alt="Lionfish Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/nJoOLr_03.jpg" alt="Lionfish Knight | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Lionfish Knight | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A female knight corrupted by venomous deep-sea lionfish parasite.</p><p>Her breastplate and helmet fully adopt the contour of lionfish’s striped spiky fins; toxic sharp spines extend outward from armor edges, combining vintage frayed lace long robe and mutated marine exoskeleton into one set of contaminated gear.</p><p>Check out my profile for the rest of The Contaminated Knights series!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="6">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/y49yd3_00.jpg" alt="Golden Scarab Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/y49yd3_01.jpg" alt="Golden Scarab Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/y49yd3_02.jpg" alt="Golden Scarab Knight | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Golden Scarab Knight | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A knight corrupted by crystalline underground ore and scarab parasite.</p><p>His plate armor merged with striped scarab carapace, giant golden crystal grew into his pauldrons and weapon, turning steel into mineral-infused living armor.</p><p>Check out my profile for the rest of The Contaminated Knights series!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="7">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/YGX423_00.jpg" alt="Lichen Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/YGX423_01.jpg" alt="Lichen Knight | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Lichen Knight | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A knight consumed by ancient forest fungi. Slow-growing lichen has eaten through his leather armor, merging with his skin and turning his sword into a living, crystalline growth. He is no longer a warrior—he is a walking ecosystem, spreading decay wherever he steps.</p><p>Design inspiration: Common green lichen, tree fungus.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="1" data-ii="8">
+        <div class="p-main">
+                  <img class="p-img" src="assets/works/kNAOdx_00.jpg" alt="Cephalopod Knight | The Contaminated Series" loading="lazy">
+        <img class="p-img" src="assets/works/kNAOdx_01.jpg" alt="Cephalopod Knight | The Contaminated Series" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Cephalopod Knight | The Contaminated Series</h3>
+            <div class="p-desc"><p>Original character design from my ongoing dark fantasy series &quot;The Contaminated&quot;.</p><p>A knight corrupted by deep sea abominations. His helmet has fused with octopus tentacles, and barnacle growths have overtaken his armor, turning his once-holy plate into a living, breathing exoskeleton.</p><p>Check out my profile for the rest of The Contaminated Knights series!</p><p>Design inspiration: Giant Pacific octopus, acanthaster.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="0">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_611a443a5c.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_7a993a1bb3.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_83e754e419.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_d18d8f3064.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_98c7f9795a.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_33903e27c4.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_5eef9adb6b.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_50783b390f.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_90e381d919.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_0167d5867d.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_1605c267df.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_2495936170.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_7cf7d6cf15.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_3fd10e573e.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_d5157560b0.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_12103f8f63.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_62077ac33f.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_63f2327b9d.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_dcdf4c7893.jpg" alt="Twelve Legions Official TCG Card Art" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Twelve Legions Official TCG Card Art</h3>
+            <div class="p-desc"></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="1">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_62077ac33f.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_0e81c53c08.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_2ab3f2941c.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_441f8d84ea.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_4f9abd143d.jpg" alt="Mercenary Column On March | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Mercenary Column On March | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Mercenary Unit</p><p>Armoured mercenary knights advance in orderly formation through the arid sparse woodland. Equipped with assorted plate armour, individual shields and varied weaponry, the motley cohort marches forward with steady discipline. The cohesive marching formation fully visualises the flexible, deployable combat force characteristic of a mercenary army.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="2">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_33903e27c4.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_84c07e4cc0.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_4c856cb7b5.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_db80b471ac.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_b66b668119.jpg" alt="Samurai Divine Arrival | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Samurai Divine Arrival | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Takamagahara Morale.</p><p>A samurai general rides through the burning torii gate, stepping from the realm of gods into the mortal world. Flames rage behind him as his army falls silent, every warrior holding their breath. This is the moment faith becomes fury—one figure, enough to ignite an entire legion&#x27;s will to fight.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="3">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_83e754e419.jpg" alt="Greek Assembly Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_5715a48c2e.jpg" alt="Greek Assembly Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_52561b5821.jpg" alt="Greek Assembly Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_357874a148.jpg" alt="Greek Assembly Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Greek Assembly Rally | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Olympus Morale.</p><p>A statesman stands on the circular rostrum of the assembly, arms outstretched to address the citizens of the polis. As the sun streams through the columns, all eyes turn to him—this is where a city&#x27;s fate is decided, where individual voices become one unbreakable will.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="4">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_611a443a5c.jpg" alt="Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_4a82e793ed.jpg" alt="Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_4a82e793ed.jpg" alt="Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_c7d34a587f.jpg" alt="Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_1c65a1b8eb.jpg" alt="Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Asgard Morale.</p><p>A chieftain stands atop broken shields, axe held high to rally his warriors. Fists rise in the dark, every man holding their breath for the charge. This is the quiet before the storm—where shared resolve becomes unbreakable battlefield morale.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="5">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_7cf7d6cf15.jpg" alt="Athena Divine Blessing | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_913b939d39.jpg" alt="Athena Divine Blessing | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_8037b45bef.jpg" alt="Athena Divine Blessing | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_030f516ff5.jpg" alt="Athena Divine Blessing | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Athena Divine Blessing | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Divine Power.</p><p>Blinding holy light radiates outwards behind Athena, goddess of wisdom and war. Three devout worshippers kneel reverently with clasped hands, receiving divine protection and strength passed down from the deity. Gathered faith solidifies into tangible power, casting sacred blessings over the entire legion.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="6">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_d18d8f3064.jpg" alt="Elven Warlord Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_10d3b34400.jpg" alt="Elven Warlord Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_8e0dbb7cf1.jpg" alt="Elven Warlord Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_1bb14dcbfb.jpg" alt="Elven Warlord Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Elven Warlord Rally | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Avalon Morale.</p><p>An elven commander in elaborate silver armor strides through the ancient woodland, four loyal spearmen standing firm behind her. The top light highlights the leader&#x27;s dignified posture, rallying her troops and stirring the unified fighting will of the Avalon legion.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="7">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_1605c267df.jpg" alt="Cavalry Full Assault | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_110c235ca1.jpg" alt="Cavalry Full Assault | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_f1b5923962.jpg" alt="Cavalry Full Assault | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_df94bb78eb.jpg" alt="Cavalry Full Assault | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Cavalry Full Assault | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Full Army Charge.</p><p>Led by the lead knight wielding a drawn longsword, the heavy cavalry unit charges forward through muddy terrain under storm-laden skies. The retinue of mounted lancers follows closely behind, forming an unstoppable assault wave.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="8">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_d5157560b0.jpg" alt="Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_62233e1f17.jpg" alt="Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_974028266e.jpg" alt="Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_5aa28837c3.jpg" alt="Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_a6fa86e4b3.jpg" alt="Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Heavenly Court Morale.</p><p>Beneath bamboo, a lone swordsman with a straw hat stands firm. Facing the assembled crowd behind him, he alone holds the entire troop at bay, radiating overwhelming dominance.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="9">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_2495936170.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_2d7f33ddd0.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_30bb14078a.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_c190735e79.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_77e3f36c85.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_87e12f2895.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_3e08622ec3.jpg" alt="Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>The legend of Gram, the sword wielded by the Norse hero Sigurd (personal version)</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="10">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_98c7f9795a.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_382fba2b63.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_0d5c241dc7.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_e28f6b325a.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_dc2b480af4.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_650ba28b6d.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_12524d0772.jpg" alt="Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Kusanagi Sword.</p><p>In Japanese mythology, Susanoo slays the Yamata no Orochi and obtains the Kusanagi-no-Tsurugi (the sword of heaven and earth) from its tail (or body). The image depicts a Japanese samurai sword piercing the head of a ferocious serpent, while multiple serpent heads radiating crimson light howl in agony in the background. A blood moon is obscured by mist in the sky.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="11">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_90e381d919.jpg" alt="Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_1987ddc30c.jpg" alt="Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_2ac6227f3e.jpg" alt="Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_57c1d96f69.jpg" alt="Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Louis Mandelan.</p><p>This artwork is meticulously refined and fully rendered based on the official original character design.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="12">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_50783b390f.jpg" alt="Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_95fbf0d1e3.jpg" alt="Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_a8b92c922f.jpg" alt="Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. This piece is a full reimagining and redesign of the classic original Tomb Guardian character.</p><p>Shrouded in tattered linen bandages, the undead sentinel advances through billowing desert flames, glowing eyes cutting through the fiery haze. Ornate antique waist fittings accent his wraithbound frame, and his outstretched limbs carry unyielding menace, faithfully portraying the eternal guardian tasked with defending the ancient pharaonic tomb.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="13">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_dcdf4c7893.jpg" alt="Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_9470ffa145.jpg" alt="Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_28caffa671.jpg" alt="Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_457c1474ba.jpg" alt="Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Blackbeard Teach.</p><p>This illustration is a detailed refinement and full rendering based on the official original character design. Dressed in ornate gilded purple captain&#x27;s coat, the notorious pirate captain holds a flintlock pistol in one hand and a polished cutlass in the other.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="14">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_3fd10e573e.jpg" alt="Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_a4061bd1c8.jpg" alt="Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_e3fc37023c.jpg" alt="Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_2ffc864355.jpg" alt="Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Sun City Morale.</p><p>Bathed in backlight from the glowing pyramid, the pharaoh spreads his arms and chants ancient spells. Mummies break free from the desert dust and rise one by one to answer his summons. He revives the long-slumbering tomb guardians and unites the entire undead army to boost battlefield morale.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="15">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_63f2327b9d.jpg" alt="Heavy Armored Footman | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_f4e570fb5f.jpg" alt="Heavy Armored Footman | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_281261eed2.jpg" alt="Heavy Armored Footman | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_0ec33a5fdb.jpg" alt="Heavy Armored Footman | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Heavy Armored Footman | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Heavy Soldier.</p><p>Clad in full solid plate armor and tattered crimson cloak, the heavily equipped warrior rests one gauntleted hand atop an enormous elaborately carved shield. The gloomy storm clouds loom overhead, highlighting the unit&#x27;s sturdy defensive build and unshakable frontline presence on the battlefield.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="16">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_0167d5867d.jpg" alt="Pit Trap Ambush | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_5065ed24bf.jpg" alt="Pit Trap Ambush | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_f938b28e39.jpg" alt="Pit Trap Ambush | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Pit Trap Ambush | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Pit Trap.</p><p>Armored knights plummet upside down into a stone dungeon trap chamber, falling onto a sturdy iron mesh net below. Bright light pours down from the ceiling opening, paired with flickering wall torches to highlight the deadly ambush.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="17">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_12103f8f63.jpg" alt="Knight Truce Negotiation | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_ec5bc042e6.jpg" alt="Knight Truce Negotiation | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_637d7fe3c4.jpg" alt="Knight Truce Negotiation | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_733a6a9205.jpg" alt="Knight Truce Negotiation | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Knight Truce Negotiation | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Peace Negotiation.</p><p>Beneath the full moon, two fully armoured knights sit facing each other across a tavern wooden table. Scrolls and tankards rest between them, with the spires of a medieval castle looming outside the stone archway.Night cold light falls over the opposing armored warriors, with a hidden longsword and an unsigned scroll laid out on the table, filling the quiet night with tense, solemn diplomatic atmosphere</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="18">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_5eef9adb6b.jpg" alt="Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_69c7a7a732.jpg" alt="Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_28e90f7888.jpg" alt="Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_ab251bb598.jpg" alt="Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Absolute Defense.</p><p>Spartan hoplites interlock their bronze shields and form a tight phalanx inside the mountain gorge. The overlapping shield wall constructs an impenetrable barrier. my holding firm to fend off all enemy advances.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="2" data-ii="19">
+        <div class="p-main">
+                  <img class="p-img" src="assets/tl/tl_7a993a1bb3.jpg" alt="Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_3814960a06.jpg" alt="Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_801b1325a2.jpg" alt="Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions" loading="lazy">
+        <img class="p-img" src="assets/tl/tl_d2d918e9d9.jpg" alt="Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions</h3>
+            <div class="p-desc"><p>Official card artwork for the Twelve Legions tabletop game. Official card name: Ankh Stele.</p><p>The stele bearing the glowing Ankh symbol hovers suspended in midair, radiating sacred golden light. As beams of divine power pour down, the mummified tomb guardians awaken once again from their rest. The Ankh, emblem of life and rebirth, perfectly visualises the card&#x27;s core revival mechanic, summoning the eternal sentinels back to battle.</p><p>Open for TCG illustration and fantasy character design commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="3" data-ii="0">
+        <div class="p-main">
+                  <img class="p-img" src="assets/mtg/m00_00_fb039a.jpg" alt="MTG Fan Art: Eldrazi Horror" loading="lazy">
+        <img class="p-img" src="assets/mtg/m00_01_813d8d.jpg" alt="MTG Fan Art: Eldrazi Horror" loading="lazy">
+        <img class="p-img" src="assets/mtg/m00_02_38d26b.jpg" alt="MTG Fan Art: Eldrazi Horror" loading="lazy">
+        <img class="p-img" src="assets/mtg/m00_03_e442bb.jpg" alt="MTG Fan Art: Eldrazi Horror" loading="lazy">
+          
+          <div class="p-info">
+            <h3>MTG Fan Art: Eldrazi Horror</h3>
+            <div class="p-desc"><p>This is my fan art concept for a Magic: The Gathering &quot;Eldrazi Horror&quot; creature design.</p><p>When crafting this entity from the Blind Eternities, my goal was to evoke a sense of Lovecraftian cosmic horror and absolute dread. I contrasted its signature chalk-white, eyeless bone mask with the glossy, undulating purple tentacles. To anchor this otherworldly beast in reality, I conducted deep visual research into the textures of pahoehoe lava flows and eroded coastal rock formations.</p><p>Regarding the production pipeline, the chaotic, multi-limbed anatomy was sculpted in 3D Coat, while the volcanic ash-field environment and initial lighting setup were built in Blender.The final stage was completed by painting in Photoshop.</p><p>The project showcases the final painting, multi-angle sculpts, raw renders, and my geological reference mood board. Hope you enjoy it!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="3" data-ii="1">
+        <div class="p-main">
+                  <img class="p-img" src="assets/mtg/m01_00_bd8da4.jpg" alt="MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)" loading="lazy">
+        <img class="p-img" src="assets/mtg/m01_01_36e3a1.jpg" alt="MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)" loading="lazy">
+        <img class="p-img" src="assets/mtg/m01_02_a36fe3.jpg" alt="MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)" loading="lazy">
+          
+          <div class="p-info">
+            <h3>MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)</h3>
+            <div class="p-desc"><p>This is my fan art concept for a Magic: The Gathering &quot;Basic Land - Island&quot;.</p><p>When designing this landscape, I wanted to move away from the traditional &quot;sunny beach and palm trees&quot; trope, opting instead for a high-fantasy, alien-world vibe. I crafted these massive, entwined, bone-like stone pillars left behind by an ancient, forgotten civilization, framed against a colossal semi-circular arch bridging the sky. My goal was to evoke a sense of majestic grandeur and quiet awe.</p><p>In terms of execution, I blended digital painting with traditional gouache and oil-style textures. I also added tiny waterbirds at the base to serve as a real-world scale reference, dramatically enhancing the towering magnitude of the environment.</p><p>Hope you guys like it!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="3" data-ii="2">
+        <div class="p-main">
+                  <img class="p-img" src="assets/mtg/m02_00_0f3152.jpg" alt="Chandra Nalaar" loading="lazy">
+        <img class="p-img" src="assets/mtg/m02_01_409652.jpg" alt="Chandra Nalaar" loading="lazy">
+        <img class="p-img" src="assets/mtg/m02_02_002187.jpg" alt="Chandra Nalaar" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Chandra Nalaar</h3>
+            <div class="p-desc"><p>Fan art of Chandra Nalaar from Magic: The Gathering.</p><p>Created as a personal study in TCG-style narrative illustration.</p><p>Available for fantasy and TCG card art commissions.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="3" data-ii="3">
+        <div class="p-main">
+                  <img class="p-img" src="assets/mtg/m03_00_b95eb3.jpg" alt="Liliana Vess" loading="lazy">
+        <img class="p-img" src="assets/mtg/m03_01_011141.jpg" alt="Liliana Vess" loading="lazy">
+        <img class="p-img" src="assets/mtg/m03_02_dc9d58.jpg" alt="Liliana Vess" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Liliana Vess</h3>
+            <div class="p-desc"><p>Fan art of Liliana Vess from Magic: The Gathering.</p><p>Created as a personal study in TCG-style narrative illustration.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="0">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f00_00.jpg" alt="Environment explorations" loading="lazy">
+        <img class="p-img" src="assets/fan/f00_01.jpg" alt="Environment explorations" loading="lazy">
+        <img class="p-img" src="assets/fan/f00_02.jpg" alt="Environment explorations" loading="lazy">
+        <img class="p-img" src="assets/fan/f00_03.jpg" alt="Environment explorations" loading="lazy">
+        <img class="p-img" src="assets/fan/f00_04.jpg" alt="Environment explorations" loading="lazy">
+        <img class="p-img" src="assets/fan/f00_05.jpg" alt="Environment explorations" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Environment explorations</h3>
+            <div class="p-desc"><p>Exploring fantastical design inspired by TongKonan architecture.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="1">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f01_00.jpg" alt="Fantasy Horror Weapon Workshop" loading="lazy">
+        <img class="p-img" src="assets/fan/f01_01.jpg" alt="Fantasy Horror Weapon Workshop" loading="lazy">
+        <img class="p-img" src="assets/fan/f01_02.jpg" alt="Fantasy Horror Weapon Workshop" loading="lazy">
+        <img class="p-img" src="assets/fan/f01_03.jpg" alt="Fantasy Horror Weapon Workshop" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Fantasy Horror Weapon Workshop</h3>
+            <div class="p-desc"><p>This is a fantastical workshop of terror weapons, featuring crafting chambers, chambers for sale, a realm of eerie fantasies, skeletons, and a world of enchantment.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="2">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f02_00.jpg" alt="church" loading="lazy">
+        <img class="p-img" src="assets/fan/f02_01.jpg" alt="church" loading="lazy">
+        <img class="p-img" src="assets/fan/f02_02.jpg" alt="church" loading="lazy">
+          
+          <div class="p-info">
+            <h3>church</h3>
+            <div class="p-desc"><p>Concept Art Designed for the Church of the God of War, Based on the Lore of Lord of the Mysteries.</p><p>Finally, import the models into UE5 to view them</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="3">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f03_00.jpg" alt="OLD LONDON" loading="lazy">
+        <img class="p-img" src="assets/fan/f03_00.jpg" alt="OLD LONDON" loading="lazy">
+        <img class="p-img" src="assets/fan/f03_02.jpg" alt="OLD LONDON" loading="lazy">
+          
+          <div class="p-info">
+            <h3>OLD LONDON</h3>
+            <div class="p-desc"><p>This is a personal piece I’ve had in mind and wanted to create for ages, and I finally managed to finish it this week. Hope you like it.</p><p>The models are from KitBash3D, with some from Sketchfab—all CC0 models. These color keyframes were drawn based on these models.</p><p>Available for game environment, urban architecture &amp; dark fantasy scene concept commissions.</p><p>Check my portfolio for original contaminated knight series &amp; more dark fantasy environment arts.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="4">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f04_00.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f04_00.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f04_02.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f04_03.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f04_04.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f04_05.jpg" alt="Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Abyssal Duel | Dark Fantasy Battle Scene &amp; Character Design</h3>
+            <div class="p-desc"><p>Original dark fantasy concept art depicting two warriors facing off against a multi-armed abyssal creature in an ancient ruined temple.</p><p>Full production process:</p><p>1. 4 thumbnail composition sketches to explore dynamic poses</p><p>2. 3D blockout in 3DCoat for accurate perspective and lighting</p><p>3. Value study and grayscale rendering</p><p>4. Character design for both warriors and the creature</p><p>5. Final color grading and detail work in Photoshop</p><p>Software: Photoshop, 3DCoat</p><p>Available for game concept art, creature design and TCG illustration commissions. DM for rates and availability.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="5">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f05_00.jpg" alt="tribe" loading="lazy">
+        <img class="p-img" src="assets/fan/f05_01.jpg" alt="tribe" loading="lazy">
+        <img class="p-img" src="assets/fan/f05_02.jpg" alt="tribe" loading="lazy">
+          
+          <div class="p-info">
+            <h3>tribe</h3>
+            <div class="p-desc"><p>In the realm of fantasy, a fantastical tribe of mystical beings resides in elevated wooden structures.</p><p>The character is based on a photo.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="6">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f06_00.jpg" alt="Fantasy world magician fighting monsters" loading="lazy">
+        <img class="p-img" src="assets/fan/f06_00.jpg" alt="Fantasy world magician fighting monsters" loading="lazy">
+        <img class="p-img" src="assets/fan/f06_02.jpg" alt="Fantasy world magician fighting monsters" loading="lazy">
+        <img class="p-img" src="assets/fan/f06_03.jpg" alt="Fantasy world magician fighting monsters" loading="lazy">
+        <img class="p-img" src="assets/fan/f06_04.jpg" alt="Fantasy world magician fighting monsters" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Fantasy world magician fighting monsters</h3>
+            <div class="p-desc"><p>Fantasy world magician fighting monsters</p><p>Bald Wizard Series, fighting against stone monsters!</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="7">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f07_00.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+        <img class="p-img" src="assets/fan/f07_01.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+        <img class="p-img" src="assets/fan/f07_02.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+        <img class="p-img" src="assets/fan/f07_03.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+        <img class="p-img" src="assets/fan/f07_04.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+        <img class="p-img" src="assets/fan/f07_05.jpg" alt="《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City" loading="lazy">
+          
+          <div class="p-info">
+            <h3>《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City</h3>
+            <div class="p-desc"><p>Quickly designed a concept art for the concept scene of Silver City in the Land Abandoned by the Gods from the novel Lord of the Mysteries, rapidly creating the voxel modeling in 3DCoat and finalizing the rendering in Photoshop.</p><p>Quickly Building a Scene Showcase in UE5</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="8">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f08_00.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+        <img class="p-img" src="assets/fan/f08_01.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+        <img class="p-img" src="assets/fan/f08_02.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+        <img class="p-img" src="assets/fan/f08_03.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+        <img class="p-img" src="assets/fan/f08_04.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+        <img class="p-img" src="assets/fan/f08_05.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+        <img class="p-img" src="assets/fan/f08_06.jpg" alt="The Purifier - Character Concept &amp; 3D Workflow" loading="lazy">
+          
+          <div class="p-info">
+            <h3>The Purifier - Character Concept &amp; 3D Workflow</h3>
+            <div class="p-desc"><p>Plague Doctor / The Purifier — Tactical Survival Concept</p><p>Concept:</p><p>Deep within the hazardous ruins of the Dark Zone, shrouded in toxic mist and relentless conflict, whispers spread of the enigmatic &quot;Plague Doctor&quot;. Never revealing a face, the figure emerges from dense fog accompanied only by the sharp, pungent scent of volatile reagents.</p><p>Neither a savior of lives nor a mindless marauder, this figure walks the razor&#x27;s edge between life and death as an uncompromising &quot;Purifier&quot;. Equipped with a heavy, custom-built pressurized aerosol dispersal and filtration rig, they command the battlefield through engineered chemical clouds, reclaiming scavenged resources and executing their own brand of ruthless judgment across the wasteland.</p><p>Design Pipeline:</p><p>Silhouette Exploration &amp; Iteration ➔ 3D Base Sculpting ➔ 2D Material Detailing &amp; Atmosphere Overpaint</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="9">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f09_00.jpg" alt="The Birth of the Witch — Character Concept Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f09_01.jpg" alt="The Birth of the Witch — Character Concept Design" loading="lazy">
+        <img class="p-img" src="assets/fan/f09_02.jpg" alt="The Birth of the Witch — Character Concept Design" loading="lazy">
+          
+          <div class="p-info">
+            <h3>The Birth of the Witch — Character Concept Design</h3>
+            <div class="p-desc"><p>&quot;Drowned in the icy deep, her remaining nobility turned into a cage, and the ocean’s curse became her new source of power.&quot;</p><p>This piece tells the story of a noblewoman who was betrayed and cast into forbidden waters. Instead of claiming her life, the ancient aquatic curse forcefully consumed her body and fine attire, transforming her into a cold, mysterious deep-water witch.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="4" data-ii="10">
+        <div class="p-main">
+                  <img class="p-img" src="assets/fan/f11_00.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f10_00.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f11_02.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f11_03.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f11_04.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f11_05.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f11_06.jpg" alt="Work design illustration" loading="lazy">
+        <img class="p-img" src="assets/fan/f11_07.jpg" alt="Work design illustration" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Work design illustration</h3>
+            <div class="p-desc"><p>These drawings were done a long time ago—back then, AI didn’t exist yet.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="5" data-ii="0">
+        <div class="p-main">
+                  <img class="p-img" src="assets/sk/sk03_00.jpg" alt="Megastructure Investigation" loading="lazy">
+        <img class="p-img" src="assets/sk/sk03_01.jpg" alt="Megastructure Investigation" loading="lazy">
+        <img class="p-img" src="assets/sk/sk03_02.jpg" alt="Megastructure Investigation" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Megastructure Investigation</h3>
+            <div class="p-desc"><p>Built using a 3D blockout/sculpting workflow combined with 2D overpaint detailing.</p><p>Part of the 3D Concept Exploration series.</p><p>100% human-created artwork (Strictly No AI).</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="5" data-ii="1">
+        <div class="p-main">
+                  <img class="p-img" src="assets/sk/sk04_00.jpg" alt="Biomechanical Core Ritual - VisDev Study" loading="lazy">
+        <img class="p-img" src="assets/sk/sk04_01.jpg" alt="Biomechanical Core Ritual - VisDev Study" loading="lazy">
+        <img class="p-img" src="assets/sk/sk04_02.jpg" alt="Biomechanical Core Ritual - VisDev Study" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Biomechanical Core Ritual - VisDev Study</h3>
+            <div class="p-desc"><p>A dark sci-fi / biomechanical keyframe concept exploring a forbidden extraction ritual within an industrial containment chamber.</p><p>Part of the 3D Concept Exploration series.</p><p>100% human-created artwork (Strictly No AI).</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="5" data-ii="2">
+        <div class="p-main">
+                  <img class="p-img" src="assets/sk/sk02_00.jpg" alt="The Abyssal Apostle" loading="lazy">
+        <img class="p-img" src="assets/sk/sk02_01.jpg" alt="The Abyssal Apostle" loading="lazy">
+        <img class="p-img" src="assets/sk/sk02_02.jpg" alt="The Abyssal Apostle" loading="lazy">
+          
+          <div class="p-info">
+            <h3>The Abyssal Apostle</h3>
+            <div class="p-desc"><p>Part of the 3D Concept Exploration series.</p><p>100% human-created artwork (Strictly No AI).</p><p>Character sculpted in 3DCoat, rendered in Blender.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="5" data-ii="3">
+        <div class="p-main">
+                  <img class="p-img" src="assets/sk/sk05_00.jpg" alt="Orbital Radar Array - Hard Surface Exploration" loading="lazy">
+        <img class="p-img" src="assets/sk/sk05_00.jpg" alt="Orbital Radar Array - Hard Surface Exploration" loading="lazy">
+        <img class="p-img" src="assets/sk/sk05_02.jpg" alt="Orbital Radar Array - Hard Surface Exploration" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Orbital Radar Array - Hard Surface Exploration</h3>
+            <div class="p-desc"><p>A vertical keyframe concept exploring a massive deep-space communication array / radar listening post.</p><p>Focused on low-angle monumental scale, functional hard-surface scaffolding, and cold atmospheric backlighting. Developed using a 3D blockout workflow combined with 2D post-processing.</p><p>Part of the 3D Concept Exploration series.</p><p>100% human-created artwork (Strictly No AI).</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="5" data-ii="4">
+        <div class="p-main">
+                  <img class="p-img" src="assets/sk/sk00_00.jpg" alt="Abandoned Factory" loading="lazy">
+        <img class="p-img" src="assets/sk/sk00_01.jpg" alt="Abandoned Factory" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Abandoned Factory</h3>
+            <div class="p-desc"><p>Workflow combined 3D blockout &amp; lighting setup with 2D paint-over and lens atmosphere refinement.</p><p>NoAI</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-panel" data-gi="5" data-ii="5">
+        <div class="p-main">
+                  <img class="p-img" src="assets/sk/sk01_00.jpg" alt="Sunset Harbor" loading="lazy">
+        <img class="p-img" src="assets/sk/sk01_00.jpg" alt="Sunset Harbor" loading="lazy">
+          
+          <div class="p-info">
+            <h3>Sunset Harbor</h3>
+            <div class="p-desc"><p>Concept design practice for an industrial harbor at sunset.</p></div>
+            <div class="p-meta">
+              <img class="p-ava" src="assets/ggac/avatar.jpg" alt="">
+              <div>
+                <div class="p-name">大张超超</div>
+                <div class="p-role">Freelance Designer · 插画 / 概念设计</div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-head" style="justify-content:center">
+      <div class="proj-nav" style="margin-left:0">
+        <button id="projPrev2">‹ 上一件</button>
+        <button id="projNext2">下一件 ›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="view">
+    <div class="head-row"><h2>About</h2></div>
+    <div class="about">
+      <div class="row"><div class="label">职业身份</div><div class="val">Freelance Designer</div></div>
+      <div class="row"><div class="label">项目经历</div><div class="val">参与过各类卡牌，宣传图以及游戏与影视的相关美术绘制</div></div>
+      <div class="row"><div class="label">擅长方向</div><div class="val">TCG,3D辅助绘图,ColorKey</div></div>
+      <div class="row"><div class="label">引擎与协作</div><div class="val">了解 Unity 引擎，会使用 UE5（美术方向）；具备良好的沟通能力，情绪稳定</div></div>
+      <div class="row"><div class="label">常用软件</div><div class="val">Photoshop / 3DCoat / Blender / Unreal Engine 5</div></div>
+      <div class="row"><div class="label">学历</div><div class="val">本科</div></div>
+      <div class="row"><div class="label">联系邮箱</div><div class="val"><a href="mailto:hosheazhang1@gmail.com" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">hosheazhang1@gmail.com</a></div></div>
+      <div class="row"><div class="label">相关链接</div><div class="val links">
+        <a href="https://www.ggac.com/user-center/home/work/list?uid=2982" target="_blank" rel="noopener">G站主页</a>
+        <a href="https://www.xiaohongshu.com/user/profile/60fe5213000000000100b29d" target="_blank" rel="noopener">小红书</a>
+        <a href="https://space.bilibili.com/32444352" target="_blank" rel="noopener">bilibili</a>
+        <a href="https://www.artstation.com/hoshea" target="_blank" rel="noopener">ArtStation</a>
+      </div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" id="dock">
+  <button class="active" data-tab="portfolio">Portfolio</button>
+  <button data-tab="about">About</button>
+</nav>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" src="assets/ggac/avatar.jpg" alt=""></div>
+
+<script>
+  const GROUPS = [{"name": "二次元", "items": [{"title": "Winter Is Coming"}, {"title": "Anomaly Investigator Series — rest"}, {"title": "Anomaly Investigator Series — Records"}, {"title": "Alley Aberration"}, {"title": "Anomaly Investigator"}]}, {"name": "The Contaminated Knights", "items": [{"title": "The Contaminated Knights: Full Chapter 1 Roster"}, {"title": "Coral Sponge Knight | The Contaminated Series"}, {"title": "Tiger Beetle Knight | The Contaminated Series"}, {"title": "Lichen Three-armed Sellsword | The Contaminated Series"}, {"title": "Mantis Prelate | The Contaminated Series"}, {"title": "Lionfish Knight | The Contaminated Series"}, {"title": "Golden Scarab Knight | The Contaminated Series"}, {"title": "Lichen Knight | The Contaminated Series"}, {"title": "Cephalopod Knight | The Contaminated Series"}]}, {"name": "Twelve Legions | Official TCG Card Art", "items": [{"title": "Twelve Legions Official TCG Card Art"}, {"title": "Mercenary Column On March | Commercial TCG Art for Twelve Legions"}, {"title": "Samurai Divine Arrival | Commercial TCG Art for Twelve Legions"}, {"title": "Greek Assembly Rally | Commercial TCG Art for Twelve Legions"}, {"title": "Viking Pre-Battle Rally | Commercial TCG Art for Twelve Legions"}, {"title": "Athena Divine Blessing | Commercial TCG Art for Twelve Legions"}, {"title": "Elven Warlord Rally | Commercial TCG Art for Twelve Legions"}, {"title": "Cavalry Full Assault | Commercial TCG Art for Twelve Legions"}, {"title": "Bamboo Swordsman Rally | Commercial TCG Art for Twelve Legions"}, {"title": "Gram Sword Personal Refined Portrait | Commercial TCG Art for Twelve Legions"}, {"title": "Kusanagi Sword Relic Art | Commercial TCG Art for Twelve Legions"}, {"title": "Louis Mandelan Refined Character Portrait | Commercial TCG Art for Twelve Legions"}, {"title": "Undead Tomb Guardian Redesign | Commercial TCG Art for Twelve Legions"}, {"title": "Captain Blackbeard Teach Character Redesign | Commercial TCG Art for Twelve Legions"}, {"title": "Pharaoh Awakens Undead Rally | Commercial TCG Art for Twelve Legio"}, {"title": "Heavy Armored Footman | Commercial TCG Art for Twelve Legions"}, {"title": "Pit Trap Ambush | Commercial TCG Art for Twelve Legions"}, {"title": "Knight Truce Negotiation | Commercial TCG Art for Twelve Legions"}, {"title": "Spartan Phalanx Absolute Defense | Commercial TCG Art for Twelve Legions"}, {"title": "Ankh Stele Resurrection | Commercial TCG Art for Twelve Legions"}]}, {"name": "Magic: The Gathering Fan Art", "items": [{"title": "MTG Fan Art: Eldrazi Horror"}, {"title": "MTG Fan Art: Island (Basic Land - Zendikar / Mirrodin Vibe)"}, {"title": "Chandra Nalaar"}, {"title": "Liliana Vess"}]}, {"name": "Fantasy Concept Art", "items": [{"title": "Environment explorations"}, {"title": "Fantasy Horror Weapon Workshop"}, {"title": "church"}, {"title": "OLD LONDON"}, {"title": "Abyssal Duel | Dark Fantasy Battle Scene & Character Design"}, {"title": "tribe"}, {"title": "Fantasy world magician fighting monsters"}, {"title": "《Lord of the Mysteries》: Land Abandoned by the Gods - Silver City"}, {"title": "The Purifier - Character Concept & 3D Workflow"}, {"title": "The Birth of the Witch — Character Concept Design"}, {"title": "Work design illustration"}]}, {"name": "3D Sketches & Studies", "items": [{"title": "Megastructure Investigation"}, {"title": "Biomechanical Core Ritual - VisDev Study"}, {"title": "The Abyssal Apostle"}, {"title": "Orbital Radar Array - Hard Surface Exploration"}, {"title": "Abandoned Factory"}, {"title": "Sunset Harbor"}]}];
+
+  /* 标签切换 */
+  const dockBtns = [...document.querySelectorAll("#dock button")];
+  const views = [...document.querySelectorAll(".view")];
+  function show(name) {
+    const tab = (name === "album" || name === "project") ? "portfolio" : name;
+    dockBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    views.forEach(v => v.classList.toggle("active", v.id === name));
+    if (name !== "project" && typeof unloadPanelVideos === "function") unloadPanelVideos(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  dockBtns.forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+  document.querySelectorAll(".topbar nav a").forEach(a => {
+    a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.nav); });
+  });
+
+  /* 专辑页 */
+  const albumTabs = [...document.querySelectorAll("#albumTabs button")];
+  const albumPanels = [...document.querySelectorAll(".album-panel")];
+  const albumNum = document.getElementById("albumNum");
+  let cur = 0, curItem = 0;
+
+  function openAlbum(gi) {
+    cur = gi;
+    albumTabs.forEach(b => b.classList.toggle("active", Number(b.dataset.i) === gi));
+    albumPanels.forEach(p => p.classList.toggle("active", Number(p.dataset.gi) === gi));
+    albumNum.textContent = GROUPS[gi].items.length + " artworks";
+    show("album");
+  }
+
+  albumTabs.forEach(b => {
+    b.addEventListener("click", () => {
+      const gi = Number(b.dataset.i);
+      if (gi === cur) return;
+      openAlbum(gi);
+    });
+  });
+  document.getElementById("albumGrid").addEventListener("click", e => {
+    const card = e.target.closest(".a-card");
+    if (!card) return;
+    const panel = card.closest(".album-panel");
+    openProject(Number(panel.dataset.gi), Number(card.dataset.i));
+  });
+
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("click", () => openAlbum(Number(tile.dataset.group)));
+  });
+  document.getElementById("albumBack").addEventListener("click", () => show("portfolio"));
+
+  /* 作品详情页（完整图集） */
+  const projPanels = [...document.querySelectorAll(".proj-panel")];
+  const projTitle = document.getElementById("projTitle");
+  const projCount = document.getElementById("projCount");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+
+  let videoTimer = null, prefetchTimer = null;
+  function unloadPanelVideos(except) {
+    projPanels.forEach(p => {
+      if (p === except) return;
+      p.querySelectorAll(".p-video-box iframe").forEach(f => {
+        const curSrc = f.getAttribute("src");
+        if (curSrc && curSrc !== "about:blank") {
+          f.setAttribute("data-bsrc", curSrc);
+          f.removeAttribute("src");
+        }
+      });
+    });
+  }
+  unloadPanelVideos(null);
+
+  function openProject(gi, ii) {
+    cur = gi;
+    curItem = ii;
+    const list = GROUPS[gi].items;
+    let activePanel = null;
+    projPanels.forEach(p => {
+      const on = Number(p.dataset.gi) === gi && Number(p.dataset.ii) === ii;
+      p.classList.toggle("active", on);
+      if (on) activePanel = p;
+    });
+    projTitle.textContent = list[ii].title;
+    projCount.textContent = (ii + 1) + " / " + list.length;
+    const dis = list.length <= 1;
+    ["projPrev", "projPrev2"].forEach(id => document.getElementById(id).disabled = dis || ii === 0);
+    ["projNext", "projNext2"].forEach(id => document.getElementById(id).disabled = dis || ii === list.length - 1);
+    show("project");
+
+    // 图片优先立即并发加载，视频延迟启动让出带宽；返回列表即卸载播放器停止后台缓冲
+    clearTimeout(videoTimer);
+    clearTimeout(prefetchTimer);
+    unloadPanelVideos(activePanel);
+    if (activePanel) {
+      activePanel.querySelectorAll("img.p-img").forEach(im => { im.loading = "eager"; });
+      videoTimer = setTimeout(() => {
+        if (!activePanel.classList.contains("active")) return;
+        activePanel.querySelectorAll(".p-video-box iframe").forEach(f => {
+          const bs = f.getAttribute("data-bsrc") || f.getAttribute("src");
+          if (bs) { f.loading = "eager"; f.setAttribute("src", bs); }
+        });
+      }, 1200);
+      prefetchTimer = setTimeout(() => {
+        if (!activePanel.classList.contains("active")) return;
+        [ii + 1, ii + 2, ii - 1].forEach(idx => {
+          const target = projPanels.find(p => Number(p.dataset.gi) === gi && Number(p.dataset.ii) === idx);
+          if (target) target.querySelectorAll("img.p-img").forEach(im => {
+            const pre = new Image();
+            pre.src = im.getAttribute("src");
+          });
+        });
+      }, 1800);
+    }
+  }
+  document.getElementById("projBack").addEventListener("click", () => openAlbum(cur));
+  ["projPrev", "projPrev2"].forEach(id =>
+    document.getElementById(id).addEventListener("click", () => { if (curItem > 0) openProject(cur, curItem - 1); }));
+  ["projNext", "projNext2"].forEach(id =>
+    document.getElementById(id).addEventListener("click", () => {
+      if (curItem < GROUPS[cur].items.length - 1) openProject(cur, curItem + 1);
+    }));
+
+  /* 点击图片放大查看 */
+  document.getElementById("projWrap").addEventListener("click", e => {
+    if (e.target.classList && e.target.classList.contains("p-img")) {
+      lightboxImg.src = e.target.getAttribute("src");
+      lightbox.classList.add("open");
+    }
+  });
+  lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+  document.addEventListener("keydown", e => {
+    if (lightbox.classList.contains("open")) {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      return;
+    }
+    if (document.getElementById("project").classList.contains("active")) {
+      if (e.key === "Escape") openAlbum(cur);
+      else if (e.key === "ArrowLeft" && curItem > 0) openProject(cur, curItem - 1);
+      else if (e.key === "ArrowRight" && curItem < GROUPS[cur].items.length - 1) openProject(cur, curItem + 1);
+    } else if (e.key === "Escape" && document.getElementById("album").classList.contains("active")) {
+      show("portfolio");
+    }
+  });
+</script>
+</body>
+</html>
